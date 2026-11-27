@@ -1045,8 +1045,8 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .related-view-card > div { display: grid; min-width: 0; gap: 3px; }
 .related-view-card strong { overflow: hidden; color: #294755; font-size: 13px; text-overflow: ellipsis; }
 .related-view-card span { overflow: hidden; color: #748188; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
-.edit-fab { position: fixed; z-index: 41; bottom: calc(78px + env(safe-area-inset-bottom)); left: 50%; display: flex; align-items: center; justify-content: center; min-width: 190px; min-height: 54px; padding: 15px 25px; transform: translateX(-50%); border: 0; border-radius: 30px; background: #c88937; color: white; font-family: inherit; font-size: inherit; font-weight: 800; line-height: 1; box-shadow: 0 10px 30px #84571e55; }
-.edit-fab span { color: #f0c77c; font-family: Arial, sans-serif; font-size: 20px; line-height: 1; }
+.edit-fab { position: fixed; z-index: 41; right: 14px; bottom: calc(78px + env(safe-area-inset-bottom)); display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: #c88937; color: white; font-family: inherit; font-size: inherit; font-weight: 800; line-height: 1; box-shadow: 0 10px 30px #84571e55; }
+.edit-fab span { color: white; font-family: Arial, sans-serif; font-size: 25px; line-height: 1; }
 
 .map-page { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
 .map-content { display: grid; gap: 17px; padding: 22px; }
