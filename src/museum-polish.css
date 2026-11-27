@@ -1018,8 +1018,10 @@
 }
 
 :root[data-theme] .edit-fab span {
+  display: inline-block;
   font-size: 25px;
   line-height: 1;
+  transform: rotate(180deg);
 }
 
 :root[data-theme] .edit-fab:active {
