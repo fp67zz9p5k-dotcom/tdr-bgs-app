@@ -2277,7 +2277,7 @@ export default function App() {
         {homeFilterTrigger}
         </div>
         <button type="button" className="random-discovery-button" onClick={() => { void discoverRandomFacility() }} disabled={randomDiscoveryBusyRef.current}>
-          <span aria-hidden="true">⤨</span><strong>ランダム発見</strong><small>登録施設から次の1件を見つける</small>
+          <span aria-hidden="true">⤨</span><strong>ランダム発見</strong>
         </button>
         {!hasNoSearchResults && (
           <>
@@ -3416,7 +3416,7 @@ function FacilityView({
         )}
       </div>
 
-      <button className="edit-fab" onClick={onEdit}><span aria-hidden="true">✎</span>この施設を編集</button>
+      <button className="edit-fab" onClick={onEdit} aria-label="この施設を編集" title="この施設を編集"><span aria-hidden="true">✎</span></button>
     </main>
   )
 }
