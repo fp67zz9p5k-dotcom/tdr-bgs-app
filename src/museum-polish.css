@@ -1021,7 +1021,8 @@
   display: inline-block;
   font-size: 25px;
   line-height: 1;
-  transform: rotate(180deg);
+  -webkit-transform: rotate(180deg) !important;
+  transform: rotate(180deg) !important;
 }
 
 :root[data-theme] .edit-fab:active {
