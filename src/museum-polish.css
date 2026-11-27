@@ -999,6 +999,33 @@
   .relationship-screen-enter { animation: none; }
 }
 
+/* The detail edit action is a right-fixed icon action, not a text pill. */
+:root[data-theme] .edit-fab {
+  box-sizing: border-box;
+  width: 56px;
+  min-width: 56px;
+  max-width: 56px;
+  height: 56px;
+  min-height: 56px;
+  max-height: 56px;
+  flex: 0 0 56px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border-width: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+:root[data-theme] .edit-fab span {
+  font-size: 25px;
+  line-height: 1;
+}
+
+:root[data-theme] .edit-fab:active {
+  transform: translateY(1px);
+}
+
 /* Icon boxes share one optical baseline without changing individual artwork. */
 :root[data-theme] .primary-bottom-nav button > span,
 :root[data-theme] .view-category,
