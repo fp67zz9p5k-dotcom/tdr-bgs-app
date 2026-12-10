@@ -2399,7 +2399,7 @@ export default function App() {
                                 alt={facility.photos[0].title || `${facility.name}の写真`}
                               />
                             ) : (
-                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} style={{ backgroundImage: `url(${contourPlaceholderUrl})` }} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
+                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} style={{ background: `#ebe8df url(${contourPlaceholderUrl}) center / cover no-repeat` }} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
                             )}
                             <span className="facility-card-body">
                               <strong><HighlightedText text={facility.name} query={query} /></strong>
@@ -3503,7 +3503,7 @@ function DetailPhotoGallery({
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = photos.find((photo) => photo.id === selectedId)
   if (photos.length === 0) {
-    return <div className="detail-photo-placeholder"><CategoryIcon categoryId={categoryId} size={34} /><strong>写真はまだありません</strong></div>
+    return <div className="detail-photo-placeholder" style={{ background: `#ebe8df url(${contourPlaceholderUrl}) center / cover no-repeat` }}><CategoryIcon categoryId={categoryId} size={34} /><strong>写真はまだありません</strong></div>
   }
   const mainPhoto = photos[0]
   return (
