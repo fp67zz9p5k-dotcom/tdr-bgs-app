@@ -2275,6 +2275,9 @@ export default function App() {
             <div
               ref={searchSuggestionsRef}
               className="search-suggestions"
+              onTouchStart={(event) => event.stopPropagation()}
+              onTouchMove={(event) => event.stopPropagation()}
+              onTouchEnd={(event) => event.stopPropagation()}
               id="search-suggestions"
               role={searchSuggestions.length > 0 ? 'listbox' : 'region'}
               aria-label={searchSuggestions.length > 0 ? '検索候補' : '検索結果'}
