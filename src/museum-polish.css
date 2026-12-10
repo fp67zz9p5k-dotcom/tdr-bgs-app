@@ -1293,6 +1293,34 @@
   opacity: .3;
 }
 
+/* Shared contour artwork for photo-free facility surfaces. The icon remains a child SVG. */
+:root[data-theme] .category-placeholder,
+:root[data-theme] .detail-photo-placeholder,
+:root[data-theme] .relationship-placeholder {
+  background-color: #ebe8df;
+  background-image: url('/contour-placeholder.jpg');
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-blend-mode: multiply;
+}
+
+:root[data-theme] .category-placeholder::before,
+:root[data-theme] .category-placeholder::after,
+:root[data-theme] .detail-photo-placeholder::before,
+:root[data-theme] .detail-photo-placeholder::after,
+:root[data-theme] .relationship-placeholder::before,
+:root[data-theme] .relationship-placeholder::after {
+  display: none;
+}
+
+:root[data-theme="dark"] .category-placeholder,
+:root[data-theme="dark"] .detail-photo-placeholder,
+:root[data-theme="dark"] .relationship-placeholder {
+  background-color: #3c4b45;
+  background-blend-mode: multiply;
+}
+
 :root[data-theme] .category-icon {
   display: inline-block;
   flex: 0 0 auto;
