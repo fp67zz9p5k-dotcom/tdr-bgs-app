@@ -1,12 +1,12 @@
 export const CATEGORY_DEFINITIONS = [
-  { id: 'attraction', value: 'アトラクション', label: 'アトラクション', englishLabel: 'ATTRACTION', icon: '🎢' },
-  { id: 'restaurant', value: 'レストラン', label: 'レストラン', englishLabel: 'RESTAURANT', icon: '🍽' },
-  { id: 'shop', value: 'ショップ', label: 'ショップ', englishLabel: 'SHOP', icon: '🛍' },
-  { id: 'area', value: 'エリア', label: 'エリア', englishLabel: 'AREA', icon: '🧭' },
-  { id: 'bridge_structure', value: '橋・建造物', label: '橋・建造物', englishLabel: 'STRUCTURE', icon: '🏛' },
-  { id: 'plaza', value: '広場', label: '広場', englishLabel: 'PLAZA', icon: '⛲' },
-  { id: 'landmark', value: 'ランドマーク', label: 'ランドマーク', englishLabel: 'LANDMARK', icon: '⭐' },
-  { id: 'other', value: 'その他', label: 'その他', englishLabel: 'ARCHIVE ITEM', icon: '📁' },
+  { id: 'attraction', value: 'アトラクション', label: 'アトラクション', englishLabel: 'ATTRACTION', icon: '◇' },
+  { id: 'restaurant', value: 'レストラン', label: 'レストラン', englishLabel: 'RESTAURANT', icon: '⊙' },
+  { id: 'shop', value: 'ショップ', label: 'ショップ', englishLabel: 'SHOP', icon: '▱' },
+  { id: 'area', value: 'エリア', label: 'エリア', englishLabel: 'AREA', icon: '◎' },
+  { id: 'bridge_structure', value: '橋・建造物', label: '橋・建造物', englishLabel: 'STRUCTURE', icon: '⌂' },
+  { id: 'plaza', value: '広場', label: '広場', englishLabel: 'PLAZA', icon: '＋' },
+  { id: 'landmark', value: 'ランドマーク', label: 'ランドマーク', englishLabel: 'LANDMARK', icon: '△' },
+  { id: 'other', value: 'その他', label: 'その他', englishLabel: 'ARCHIVE ITEM', icon: '□' },
 ] as const
 
 export type CategoryDefinition = typeof CATEGORY_DEFINITIONS[number]
