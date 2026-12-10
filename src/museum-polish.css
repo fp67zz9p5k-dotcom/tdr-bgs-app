@@ -1256,6 +1256,26 @@
   display: none;
 }
 
+/* Let the placeholder read as a quiet topographic field, not an icon frame. */
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::before {
+  left: -12px;
+  top: 2px;
+  width: 112px;
+  height: 64px;
+  border-width: 1px;
+  border-radius: 50%;
+  opacity: .46;
+  transform: rotate(-16deg);
+  box-shadow:
+    0 0 0 9px color-mix(in srgb, var(--accent-blue) 18%, transparent),
+    0 0 0 19px color-mix(in srgb, var(--accent-blue) 13%, transparent),
+    0 0 0 31px color-mix(in srgb, var(--accent-blue) 9%, transparent);
+}
+
+:root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder::before {
+  opacity: .36;
+}
+
 :root[data-theme] .category-icon {
   display: inline-block;
   flex: 0 0 auto;
