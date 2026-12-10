@@ -102,7 +102,7 @@ type NavigationTimeline = {
   index: number
 }
 
-type HomeSortOrder = 'default' | 'category' | 'updated'
+type HomeSortOrder = 'default' | 'category' | 'updated' | 'related'
 
 const HEADER_COMPACT_START = 0.7
 const HEADER_COMPACT_RANGE = 0.3
@@ -942,6 +942,10 @@ export default function App() {
       .slice(0, 3)
       .map(({ facility }) => facility)
   }, [facilities, query, rankedSearchMatches.length])
+  const relatedFacilityCountById = useMemo(
+    () => new Map(facilities.map((facility) => [facility.id, getBidirectionalRelatedFacilityIds(facilities, facility.id).length])),
+    [facilities],
+  )
   const filteredFacilities = useMemo(() => {
     const searched = rankedSearchMatches.map((match) => match.facility)
     const parkFiltered = selectedPark
@@ -962,6 +966,10 @@ export default function App() {
     return visibleFacilities
       .map((facility, index) => ({ facility, index }))
       .sort((a, b) => {
+        if (homeSortOrder === 'related') {
+          return (relatedFacilityCountById.get(b.facility.id) ?? 0) - (relatedFacilityCountById.get(a.facility.id) ?? 0)
+            || a.index - b.index
+        }
         if (homeSortOrder === 'category') {
           const categoryOrder = (facility: Facility) => CATEGORY_DEFINITIONS.findIndex((definition) => definition.value === facility.category)
           return categoryOrder(a.facility) - categoryOrder(b.facility)
@@ -982,7 +990,7 @@ export default function App() {
         return bTimestamp - aTimestamp || a.index - b.index
       })
       .map(({ facility }) => facility)
-  }, [rankedSearchMatches, favoriteOnly, selectedAreaIds, selectedCategories, selectedPark, homeSortOrder])
+  }, [rankedSearchMatches, favoriteOnly, selectedAreaIds, selectedCategories, selectedPark, homeSortOrder, relatedFacilityCountById])
   const hasSearchQuery = query.trim().length > 0
   const hasNoSearchResults = !loading && hasSearchQuery && filteredFacilities.length === 0
   const shouldShowSearchResults = hasSearchQuery
@@ -1118,6 +1126,7 @@ export default function App() {
           <option value="default">標準</option>
           <option value="category">カテゴリ順</option>
           <option value="updated">登録・更新順</option>
+          <option value="related">関連施設が多い順</option>
         </select>
       </label>
       {activeFilterChips.length > 0 && (
@@ -1179,7 +1188,7 @@ export default function App() {
   )
 
   const groupedFacilities = useMemo(() => {
-    if (homeSortOrder === 'updated') {
+    if (homeSortOrder === 'updated' || homeSortOrder === 'related') {
       return [{
         park: '',
         areas: [{ area: '', facilities: filteredFacilities }],
@@ -2375,6 +2384,7 @@ export default function App() {
                               )}
                               <span className="facility-card-bottom">
                                 <span className="category"><span aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span><HighlightedText text={facility.category} query={query} /></span>
+                                <span className="facility-related-count">関連施設 {relatedFacilityCountById.get(facility.id) ?? 0}件</span>
                               </span>
                             </span>
                             <i aria-hidden="true">›</i>
