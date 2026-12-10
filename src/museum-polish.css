@@ -1029,6 +1029,167 @@
   transform: translateY(1px);
 }
 
+/* Modern Atlas: the home archive is the visual reference for the refresh. */
+:root[data-theme="light"] {
+  --app-bg: #f2f1eb;
+  --surface-1: #f2f1eb;
+  --surface-2: #e5e4dc;
+  --surface-3: #dcddd5;
+  --card-bg: #e5e4dc;
+  --card-bg-hover: #dcddd5;
+  --bg-app: #f2f1eb;
+  --bg-surface: #f2f1eb;
+  --bg-card: #e5e4dc;
+  --bg-card-strong: #dcddd5;
+  --text-primary: #263d3a;
+  --text-secondary: #526863;
+  --text-muted: #6f817c;
+  --border-default: #c8d0ca;
+  --border-color: #c8d0ca;
+  --border-strong: #9caf9f;
+  --border-accent: #9caf9f;
+  --accent-gold: #b29a70;
+  --accent-gold-soft: #e1d8c5;
+  --accent-blue: #637d75;
+  --header-bg: #263d3a;
+  --shadow-color: #263d3a14;
+}
+
+:root[data-theme="dark"] {
+  --app-bg: #172321;
+  --surface-1: #1b2a27;
+  --surface-2: #263834;
+  --surface-3: #30443f;
+  --card-bg: #263834;
+  --card-bg-hover: #30443f;
+  --bg-app: #172321;
+  --bg-surface: #1b2a27;
+  --bg-card: #263834;
+  --bg-card-strong: #30443f;
+  --text-primary: #edf2ec;
+  --text-secondary: #c6d2ca;
+  --text-muted: #a2b3a9;
+  --border-default: #4d625a;
+  --border-color: #4d625a;
+  --border-strong: #78958a;
+  --border-accent: #78958a;
+  --accent-gold: #c8b287;
+  --accent-gold-soft: #4a4132;
+  --accent-blue: #91ada2;
+  --header-bg: #203430;
+  --shadow-color: #00000033;
+}
+
+:root[data-theme] .home-page {
+  background: var(--bg-app);
+}
+
+:root[data-theme] .home-page .hero,
+:root[data-theme] .home-page .home-compact-title {
+  background: var(--header-bg);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent-blue) 48%, transparent);
+}
+
+:root[data-theme] .home-page .search,
+:root[data-theme] .home-page .open-filter-sheet,
+:root[data-theme] .home-page .home-sort-control,
+:root[data-theme] .home-page .recent-card,
+:root[data-theme] .home-page .facility-card {
+  border-color: var(--border-color);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  box-shadow: none;
+}
+
+:root[data-theme] .home-page .search input,
+:root[data-theme] .home-page .home-sort-control select {
+  color: var(--text-primary);
+}
+
+:root[data-theme] .home-page .section-heading h2,
+:root[data-theme] .home-page .park-facility-group > h3,
+:root[data-theme] .home-page .area-heading h4 {
+  color: var(--text-primary);
+}
+
+:root[data-theme] .home-page .park-facility-group > h3 {
+  border-bottom: 1px solid var(--accent-blue);
+  font-family: inherit;
+  font-size: 16px;
+  letter-spacing: .03em;
+}
+
+:root[data-theme] .home-page .facility-card {
+  border-radius: 10px;
+}
+
+:root[data-theme] .home-page .facility-card-link {
+  min-height: 92px;
+  padding: 10px 55px 10px 10px;
+}
+
+:root[data-theme] .home-page .facility-card-body > strong {
+  color: var(--text-primary);
+  font-size: 15px;
+  letter-spacing: .01em;
+}
+
+:root[data-theme] .home-page .facility-meta,
+:root[data-theme] .home-page .facility-related-count {
+  color: var(--text-muted);
+}
+
+:root[data-theme] .home-page .facility-card .category {
+  color: var(--accent-blue);
+}
+
+:root[data-theme] .home-page .facility-card-photo {
+  width: 92px;
+  height: 72px;
+  border-radius: 6px;
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: #d5d8cf;
+  color: var(--accent-blue);
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::before,
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::after {
+  position: absolute;
+  z-index: -1;
+  width: 120px;
+  height: 76px;
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 34%, transparent);
+  border-radius: 50%;
+  content: '';
+  transform: rotate(-18deg);
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::before {
+  left: -46px;
+  top: 12px;
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::after {
+  left: 22px;
+  top: -14px;
+}
+
+:root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder {
+  background: #344640;
+}
+
+:root[data-theme] .home-page .facility-related-count {
+  font-size: 9px;
+  font-weight: 700;
+}
+
 /* Icon boxes share one optical baseline without changing individual artwork. */
 :root[data-theme] .primary-bottom-nav button > span,
 :root[data-theme] .view-category,
