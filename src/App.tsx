@@ -26,6 +26,7 @@ import { getBidirectionalRelatedFacilities, getBidirectionalRelatedFacilityIds }
 import { getParkMapBearing, getResortMapBearing } from './mapOrientation'
 import { CATEGORY_DEFINITIONS, getCategoryDefinition } from './categories'
 import { CategoryIcon, getCategoryIconSvg } from './CategoryIcon'
+import contourPlaceholderUrl from './assets/contour-placeholder.jpg'
 import { getAreaDefinitions, getAreaId, getAreaLabel, getParkById, getParkId, isOfficialArea, normalizeAreaName, PARK_AREAS, type AreaId, type ParkId } from './areas'
 import { diagnoseFacilityIntegrity } from './dataIntegrity'
 import {
@@ -2398,7 +2399,7 @@ export default function App() {
                                 alt={facility.photos[0].title || `${facility.name}の写真`}
                               />
                             ) : (
-                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
+                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} style={{ backgroundImage: `url(${contourPlaceholderUrl})` }} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
                             )}
                             <span className="facility-card-body">
                               <strong><HighlightedText text={facility.name} query={query} /></strong>
