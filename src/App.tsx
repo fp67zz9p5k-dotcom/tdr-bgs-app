@@ -664,6 +664,7 @@ export default function App() {
     ) return
 
     let lastTouchY: number | null = null
+    let touchStartedInSearchControl = false
     const canScrollSuggestions = (container: HTMLElement, deltaY: number) => {
       if (container.scrollHeight <= container.clientHeight + 1) return false
       if (deltaY < 0) return container.scrollTop > 0
@@ -672,7 +673,10 @@ export default function App() {
     }
     const handleTouchStart = (event: TouchEvent) => {
       const suggestions = searchSuggestionsRef.current
-      if (suggestions?.contains(event.target as Node) && event.touches.length === 1) {
+      const target = event.target
+      touchStartedInSearchControl = target instanceof Element
+        && (searchAreaRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
+      if (suggestions?.contains(target as Node) && event.touches.length === 1) {
         lastTouchY = event.touches[0].clientY
       } else {
         lastTouchY = null
@@ -681,7 +685,6 @@ export default function App() {
     const handleTouchMove = (event: TouchEvent) => {
       const suggestions = searchSuggestionsRef.current
       if (!suggestions?.contains(event.target as Node) || event.touches.length !== 1) {
-        event.preventDefault()
         return
       }
       const currentTouchY = event.touches[0].clientY
@@ -691,27 +694,33 @@ export default function App() {
     }
     const handleWheel = (event: WheelEvent) => {
       const suggestions = searchSuggestionsRef.current
-      if (!suggestions?.contains(event.target as Node) || !canScrollSuggestions(suggestions, event.deltaY)) {
+      if (suggestions?.contains(event.target as Node) && !canScrollSuggestions(suggestions, event.deltaY)) {
         event.preventDefault()
       }
+    }
+    const handleTouchEnd = () => {
+      if (!touchStartedInSearchControl) endSearchMode(false, false, false)
+      touchStartedInSearchControl = false
+      lastTouchY = null
     }
     const handleBackgroundClick = (event: MouseEvent) => {
       const target = event.target
       const isSearchControl = target instanceof Element
         && (searchAreaRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
       if (!isSearchControl) {
-        event.preventDefault()
-        event.stopPropagation()
+        endSearchMode(false, false, false)
       }
     }
 
     document.addEventListener('touchstart', handleTouchStart, { passive: true })
     document.addEventListener('touchmove', handleTouchMove, { passive: false })
+    document.addEventListener('touchend', handleTouchEnd, { passive: true })
     document.addEventListener('wheel', handleWheel, { passive: false })
     document.addEventListener('click', handleBackgroundClick, true)
     return () => {
       document.removeEventListener('touchstart', handleTouchStart)
       document.removeEventListener('touchmove', handleTouchMove)
+      document.removeEventListener('touchend', handleTouchEnd)
       document.removeEventListener('wheel', handleWheel)
       document.removeEventListener('click', handleBackgroundClick, true)
     }
@@ -1539,7 +1548,7 @@ export default function App() {
     homeContent.style.overflowAnchor = 'none'
   }
 
-  const endSearchMode = (clearQuery: boolean, blurInput = true) => {
+  const endSearchMode = (clearQuery: boolean, blurInput = true, restoreScroll = true) => {
     if (clearQuery) setQuery('')
     setIsSearchMode(false)
     setSearchFocused(false)
@@ -1553,7 +1562,7 @@ export default function App() {
       homeContent.style.overflowAnchor = searchContentStyleRef.current.overflowAnchor
     }
     searchContentStyleRef.current = null
-    restoreSearchStartScrollPosition()
+    if (restoreScroll) restoreSearchStartScrollPosition()
   }
 
   const clearSearch = () => endSearchMode(true)
