@@ -1190,6 +1190,67 @@
   font-weight: 700;
 }
 
+:root[data-theme="light"] .home-page .home-sort-control,
+:root[data-theme="light"] .home-page .home-sort-control select,
+:root[data-theme="light"] .home-page .random-discovery-button,
+:root[data-theme="light"] .home-page .home-tools-menu-panel {
+  background: #f0efe9;
+  color: #304944;
+}
+
+:root[data-theme="dark"] .home-page .home-sort-control,
+:root[data-theme="dark"] .home-page .home-sort-control select,
+:root[data-theme="dark"] .home-page .random-discovery-button,
+:root[data-theme="dark"] .home-page .home-tools-menu-panel {
+  background: #2a3935;
+  color: #e5ece7;
+}
+
+:root[data-theme="light"] .home-page .random-discovery-button {
+  border-color: #b8a98d;
+}
+
+:root[data-theme="dark"] .home-page .random-discovery-button {
+  border-color: #667d72;
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder {
+  font-size: 0;
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::before,
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::after {
+  z-index: 0;
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::after {
+  width: 26px;
+  height: 26px;
+  border-width: 1.5px;
+  border-radius: 4px;
+  transform: rotate(45deg);
+}
+
+:root[data-theme] .home-page .facility-card-photo.category-placeholder::before {
+  width: 44px;
+  height: 25px;
+  border-width: 1px;
+  border-radius: 50%;
+  transform: rotate(-20deg);
+}
+
+:root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder::before,
+:root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder::after {
+  border-color: #88a198;
+}
+
+:root[data-theme] .home-page .category-placeholder-restaurant::after { border-radius: 50%; transform: none; }
+:root[data-theme] .home-page .category-placeholder-shop::after { border-radius: 2px; transform: none; }
+:root[data-theme] .home-page .category-placeholder-bridge_structure::after { width: 34px; height: 18px; border-radius: 2px; transform: none; }
+:root[data-theme] .home-page .category-placeholder-plaza::before { width: 34px; height: 12px; border-radius: 2px; transform: none; }
+:root[data-theme] .home-page .category-placeholder-landmark::after { border-radius: 50% 50% 3px 3px; }
+:root[data-theme] .home-page .category-placeholder-other::after { border-radius: 1px; transform: none; }
+
 :root[data-theme] .home-page .home-tools-menu {
   position: relative;
   flex: 0 0 auto;

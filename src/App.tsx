@@ -2329,7 +2329,7 @@ export default function App() {
                     {facility.photos[0] ? (
                       <img src={facility.photos[0].dataUrl} alt="" />
                     ) : (
-                      <span className="category-placeholder" aria-hidden="true">{category.icon}</span>
+                      <span className={`category-placeholder category-placeholder-${category.id}`} aria-hidden="true">{category.icon}</span>
                     )}
                     <span className="recent-card-body">
                       <strong>{facility.name}</strong>
@@ -2397,7 +2397,7 @@ export default function App() {
                                 alt={facility.photos[0].title || `${facility.name}の写真`}
                               />
                             ) : (
-                              <span className="facility-card-photo category-placeholder" aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span>
+                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span>
                             )}
                             <span className="facility-card-body">
                               <strong><HighlightedText text={facility.name} query={query} /></strong>
