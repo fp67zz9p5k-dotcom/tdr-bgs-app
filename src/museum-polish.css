@@ -1320,11 +1320,16 @@
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
+  filter: brightness(.86) contrast(.96) saturate(.82);
 }
 
 :root[data-theme] .home-page .facility-card-photo.category-placeholder > .category-icon {
   position: relative;
   z-index: 1;
+}
+
+:root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder > .category-placeholder-image {
+  filter: brightness(.52) contrast(1.04) saturate(.72);
 }
 
 :root[data-theme] .category-placeholder::before,
