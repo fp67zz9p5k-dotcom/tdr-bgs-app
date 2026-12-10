@@ -488,6 +488,7 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>({ page: 'home' })
   const [query, setQuery] = useState('')
   const [isSearchMode, setIsSearchMode] = useState(false)
+  const [searchOverlayStyle, setSearchOverlayStyle] = useState<CSSProperties>({})
   const [searchFocused, setSearchFocused] = useState(false)
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
 
@@ -577,6 +578,13 @@ export default function App() {
     const availableBottom = Math.min(viewportBottom, navigationTop)
     const availableHeight = Math.max(0, Math.floor(availableBottom - searchInput.getBoundingClientRect().bottom - 8))
     suggestions.style.setProperty('--search-suggestions-max-height', `${availableHeight}px`)
+  }, [])
+
+  const updateSearchOverlayPosition = useCallback(() => {
+    const searchArea = searchAreaRef.current
+    if (!searchArea) return
+    const rect = searchArea.getBoundingClientRect()
+    setSearchOverlayStyle({ top: `${Math.max(0, rect.bottom - 5)}px`, left: `${rect.left}px`, width: `${rect.width}px` })
   }, [])
 
   const handleHomeTouchStart = useCallback((event: ReactTouchEvent<HTMLElement>) => {
@@ -676,7 +684,7 @@ export default function App() {
       const suggestions = searchSuggestionsRef.current
       const target = event.target
       touchStartedInSearchControl = target instanceof Element
-        && (searchAreaRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
+        && (searchAreaRef.current?.contains(target) || suggestions?.contains(target) || Boolean(target.closest('.did-you-mean')))
       touchStartedInSuggestions = Boolean(suggestions?.contains(target as Node) && event.touches.length === 1)
       if (touchStartedInSuggestions) {
         lastTouchY = event.touches[0].clientY
@@ -710,7 +718,7 @@ export default function App() {
     const handleBackgroundClick = (event: MouseEvent) => {
       const target = event.target
       const isSearchControl = target instanceof Element
-        && (searchAreaRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
+        && (searchAreaRef.current?.contains(target) || searchSuggestionsRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
       if (!isSearchControl) {
         endSearchMode(false, false, false)
       }
@@ -1027,6 +1035,7 @@ export default function App() {
 
     const viewport = window.visualViewport
     const resizeFrame = requestAnimationFrame(updateSearchSuggestionsMaxHeight)
+    updateSearchOverlayPosition()
     viewport?.addEventListener('resize', updateSearchSuggestionsMaxHeight)
     viewport?.addEventListener('scroll', updateSearchSuggestionsMaxHeight)
     window.addEventListener('resize', updateSearchSuggestionsMaxHeight)
@@ -1037,7 +1046,7 @@ export default function App() {
       window.removeEventListener('resize', updateSearchSuggestionsMaxHeight)
       searchSuggestionsRef.current?.style.removeProperty('--search-suggestions-max-height')
     }
-  }, [hasSearchQuery, screen.page, updateSearchSuggestionsMaxHeight])
+  }, [hasSearchQuery, screen.page, updateSearchOverlayPosition, updateSearchSuggestionsMaxHeight])
 
   useEffect(() => {
     setActiveSuggestionIndex(-1)
@@ -1575,7 +1584,7 @@ export default function App() {
 
   const handleSearchBlur = (event: ReactFocusEvent<HTMLInputElement>) => {
     const nextFocusedElement = event.relatedTarget
-    if (nextFocusedElement instanceof Node && searchAreaRef.current?.contains(nextFocusedElement)) return
+    if (nextFocusedElement instanceof Node && (searchAreaRef.current?.contains(nextFocusedElement) || searchSuggestionsRef.current?.contains(nextFocusedElement))) return
     setSearchFocused(false)
     if (!query.trim()) endSearchMode(false, false)
   }
@@ -1603,6 +1612,7 @@ export default function App() {
       setHomeHeaderProgress(searchStartHeaderProgressRef.current)
       setIsSearchMode(true)
     }
+    updateSearchOverlayPosition()
     setSearchFocused(true)
   }
 
@@ -2269,10 +2279,11 @@ export default function App() {
               >×</button>
             )}
           </label>
-          {shouldShowSearchResults && (
+          {shouldShowSearchResults && createPortal((
             <div
               ref={searchSuggestionsRef}
-              className="search-suggestions"
+              className="search-suggestions search-suggestions-overlay"
+              style={searchOverlayStyle}
               id="search-suggestions"
               role={searchSuggestions.length > 0 ? 'listbox' : 'region'}
               aria-label={searchSuggestions.length > 0 ? '検索候補' : '検索結果'}
@@ -2326,7 +2337,7 @@ export default function App() {
                 </div>
               )}
             </div>
-          )}
+          ), document.body)}
         </div>
         {homeFilterTrigger}
         </div>
