@@ -1305,6 +1305,13 @@
   background-blend-mode: multiply;
 }
 
+:root[data-theme] .home-page .facility-card-photo.category-placeholder {
+  background-image: url('./assets/contour-placeholder.jpg') !important;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
 :root[data-theme] .category-placeholder::before,
 :root[data-theme] .category-placeholder::after,
 :root[data-theme] .detail-photo-placeholder::before,
