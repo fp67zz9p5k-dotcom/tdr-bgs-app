@@ -1190,6 +1190,104 @@
   font-weight: 700;
 }
 
+:root[data-theme] .home-page .home-tools-menu {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+:root[data-theme] .home-page .home-tools-menu-button {
+  display: grid;
+  width: 40px;
+  min-height: 40px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-size: 17px;
+  line-height: 1;
+}
+
+:root[data-theme] .home-page .home-tools-menu > input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:root[data-theme] .home-page .home-tools-menu-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 7px);
+  right: 0;
+  display: grid;
+  width: max-content;
+  min-width: 170px;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  background: var(--card-bg);
+  box-shadow: 0 8px 20px var(--shadow-color);
+}
+
+:root[data-theme] .home-page .home-tools-menu-panel button {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: left;
+}
+
+:root[data-theme] .home-page .home-tools-menu-panel button:hover,
+:root[data-theme] .home-page .home-tools-menu-panel button:focus-visible {
+  background: var(--bg-card-strong);
+}
+
+:root[data-theme="light"] .home-page .settings-clear-button {
+  border-color: #c8a48f;
+  background: #f2e5dc;
+  color: #704a3e;
+}
+
+:root[data-theme="dark"] .home-page .settings-clear-button {
+  border-color: #8d6c5c;
+  background: #3a2d2a;
+  color: #e4b7a8;
+}
+
+:root[data-theme] .home-page .category-symbol {
+  display: inline-grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  flex: 0 0 15px;
+  font-size: 0;
+  line-height: 1;
+}
+
+:root[data-theme] .home-page .category-symbol::before {
+  color: currentColor;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+:root[data-theme] .home-page .category-symbol-attraction::before { content: '◇'; }
+:root[data-theme] .home-page .category-symbol-restaurant::before { content: '⊙'; }
+:root[data-theme] .home-page .category-symbol-shop::before { content: '▱'; }
+:root[data-theme] .home-page .category-symbol-area::before { content: '◎'; }
+:root[data-theme] .home-page .category-symbol-bridge_structure::before { content: '⌂'; }
+:root[data-theme] .home-page .category-symbol-plaza::before { content: '＋'; }
+:root[data-theme] .home-page .category-symbol-landmark::before { content: '△'; }
+:root[data-theme] .home-page .category-symbol-other::before { content: '□'; }
+
 /* Icon boxes share one optical baseline without changing individual artwork. */
 :root[data-theme] .primary-bottom-nav button > span,
 :root[data-theme] .view-category,

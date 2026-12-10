@@ -506,6 +506,7 @@ export default function App() {
   const [selectedAreaIds, setSelectedAreaIds] = useState<AreaId[]>([])
   const [selectedCategories, setSelectedCategories] = useState<Category[]>([])
   const [homeSortOrder, setHomeSortOrder] = useState<HomeSortOrder>('default')
+  const [homeToolsOpen, setHomeToolsOpen] = useState(false)
   const [draftPark, setDraftPark] = useState<ParkId | ''>('')
   const [draftAreaIds, setDraftAreaIds] = useState<AreaId[]>([])
   const [draftCategories, setDraftCategories] = useState<Category[]>([])
@@ -539,6 +540,7 @@ export default function App() {
   const searchKeyboardOpenedRef = useRef(false)
   const settingsCloseButtonRef = useRef<HTMLButtonElement>(null)
   const settingsTriggerRef = useRef<HTMLButtonElement>(null)
+  const homeBackupImportInputRef = useRef<HTMLInputElement>(null)
   const homeSwipeStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
   const settingsSwipeStartRef = useRef<{ x: number; y: number; time: number } | null>(null)
   const filterSheetDragStartRef = useRef<{ x: number; y: number } | null>(null)
@@ -1129,6 +1131,32 @@ export default function App() {
           <option value="related">関連施設が多い順</option>
         </select>
       </label>
+      <div className="home-tools-menu">
+        <button
+          type="button"
+          className="home-tools-menu-button"
+          aria-label="データメニューを開く"
+          aria-expanded={homeToolsOpen}
+          onClick={() => setHomeToolsOpen((current) => !current)}
+        >
+          <span aria-hidden="true">☰</span>
+        </button>
+        {homeToolsOpen && (
+          <div className="home-tools-menu-panel" role="menu">
+            <button type="button" role="menuitem" onClick={() => { exportBackup(); setHomeToolsOpen(false) }}>データを書き出す</button>
+            <button type="button" role="menuitem" onClick={() => homeBackupImportInputRef.current?.click()}>データを読み込む</button>
+            <button type="button" role="menuitem" onClick={() => { diagnoseBackupSize(); setHomeToolsOpen(false) }}>容量診断</button>
+          </div>
+        )}
+        <input
+          ref={homeBackupImportInputRef}
+          type="file"
+          accept="application/json,.json"
+          aria-hidden="true"
+          tabIndex={-1}
+          onChange={(event) => { void importBackup(event.target.files?.[0], 'merge'); event.target.value = ''; setHomeToolsOpen(false) }}
+        />
+      </div>
       {activeFilterChips.length > 0 && (
         <div className="active-filter-chips" aria-label="適用中の条件">
           {activeFilterChips.map((label) => <span key={label}>{label}</span>)}
@@ -2305,7 +2333,7 @@ export default function App() {
                     )}
                     <span className="recent-card-body">
                       <strong>{facility.name}</strong>
-                      <small><span aria-hidden="true">{category.icon}</span>{category.label}</small>
+                      <small><span className={`category-symbol category-symbol-${category.id}`} aria-hidden="true">{category.icon}</span>{category.label}</small>
                     </span>
                   </button>
                 )
@@ -2383,7 +2411,7 @@ export default function App() {
                                 </span>
                               )}
                               <span className="facility-card-bottom">
-                                <span className="category"><span aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span><HighlightedText text={facility.category} query={query} /></span>
+                                <span className="category"><span className={`category-symbol category-symbol-${getCategoryDefinition(facility.category).id}`} aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span><HighlightedText text={facility.category} query={query} /></span>
                                 <span className="facility-related-count">関連施設 {relatedFacilityCountById.get(facility.id) ?? 0}件</span>
                               </span>
                             </span>
@@ -2513,7 +2541,7 @@ function CategoryFilterOptions({
           key={category.id}
           onClick={() => onToggle(category.value)}
         >
-          <span aria-hidden="true">{category.icon}</span>{category.label}
+          <span className={`category-symbol category-symbol-${category.id}`} aria-hidden="true">{category.icon}</span>{category.label}
         </button>
       ))}
     </>
