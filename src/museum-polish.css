@@ -1251,9 +1251,22 @@
 :root[data-theme] .home-page .category-placeholder-landmark::after { border-radius: 50% 50% 3px 3px; }
 :root[data-theme] .home-page .category-placeholder-other::after { border-radius: 1px; transform: none; }
 
-/* Keep the contour line, but remove the frame that reads as a downward V. */
+/* Keep the contour field free of frames; the two irregular outlines read as terrain. */
 :root[data-theme] .category-placeholder::after {
-  display: none;
+  position: absolute;
+  z-index: 0;
+  left: 36px;
+  top: -4px;
+  width: 86px;
+  height: 58px;
+  border: 1px solid color-mix(in srgb, var(--accent-blue) 26%, transparent);
+  border-radius: 48% 58% 42% 54% / 56% 42% 60% 44%;
+  content: '';
+  opacity: .38;
+  transform: rotate(22deg) skewX(-7deg);
+  box-shadow:
+    0 0 0 10px color-mix(in srgb, var(--accent-blue) 14%, transparent),
+    0 0 0 21px color-mix(in srgb, var(--accent-blue) 9%, transparent);
 }
 
 /* Let the placeholder read as a quiet topographic field, not an icon frame. */
@@ -1263,9 +1276,9 @@
   width: 112px;
   height: 64px;
   border-width: 1px;
-  border-radius: 50%;
+  border-radius: 58% 42% 51% 49% / 43% 57% 46% 54%;
   opacity: .46;
-  transform: rotate(-16deg);
+  transform: rotate(-16deg) skewY(5deg);
   box-shadow:
     0 0 0 9px color-mix(in srgb, var(--accent-blue) 18%, transparent),
     0 0 0 19px color-mix(in srgb, var(--accent-blue) 13%, transparent),
@@ -1274,6 +1287,10 @@
 
 :root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder::before {
   opacity: .36;
+}
+
+:root[data-theme="dark"] .category-placeholder::after {
+  opacity: .3;
 }
 
 :root[data-theme] .category-icon {
