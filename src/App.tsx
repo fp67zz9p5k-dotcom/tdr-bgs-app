@@ -2399,7 +2399,7 @@ export default function App() {
                                 alt={facility.photos[0].title || `${facility.name}の写真`}
                               />
                             ) : (
-                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} style={{ background: `#ebe8df url(${contourPlaceholderUrl}) center / cover no-repeat` }} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
+                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} aria-hidden="true"><img className="category-placeholder-image" src={contourPlaceholderUrl} alt="" /><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
                             )}
                             <span className="facility-card-body">
                               <strong><HighlightedText text={facility.name} query={query} /></strong>
