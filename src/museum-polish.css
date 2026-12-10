@@ -1251,6 +1251,11 @@
 :root[data-theme] .home-page .category-placeholder-landmark::after { border-radius: 50% 50% 3px 3px; }
 :root[data-theme] .home-page .category-placeholder-other::after { border-radius: 1px; transform: none; }
 
+/* Keep the contour line, but remove the frame that reads as a downward V. */
+:root[data-theme] .category-placeholder::after {
+  display: none;
+}
+
 :root[data-theme] .category-icon {
   display: inline-block;
   flex: 0 0 auto;
