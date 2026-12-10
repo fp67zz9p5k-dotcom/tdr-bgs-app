@@ -1298,7 +1298,7 @@
 :root[data-theme] .detail-photo-placeholder,
 :root[data-theme] .relationship-placeholder {
   background-color: #ebe8df;
-  background-image: url('/contour-placeholder.jpg');
+  background-image: url('./assets/contour-placeholder.jpg');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
