@@ -690,7 +690,13 @@ export default function App() {
       const currentTouchY = event.touches[0].clientY
       const scrollDelta = lastTouchY === null ? 0 : lastTouchY - currentTouchY
       lastTouchY = currentTouchY
-      if (!canScrollSuggestions(suggestions, scrollDelta)) event.preventDefault()
+      if (scrollDelta === 0) return
+      const nextScrollTop = Math.max(
+        0,
+        Math.min(suggestions.scrollHeight - suggestions.clientHeight, suggestions.scrollTop + scrollDelta),
+      )
+      suggestions.scrollTop = nextScrollTop
+      event.preventDefault()
     }
     const handleWheel = (event: WheelEvent) => {
       const suggestions = searchSuggestionsRef.current
@@ -881,21 +887,23 @@ export default function App() {
   }, [screen.page])
 
   useEffect(() => {
-    if (screen.page === 'home' || !isSearchMode) return
+    if (screen.page === 'home' || (!isSearchMode && !query && !searchFocused)) return
     setIsSearchMode(false)
+    setQuery('')
     setSearchFocused(false)
     setIsKeyboardVisible(false)
     setActiveSuggestionIndex(-1)
     searchStartScrollYRef.current = null
     searchStartHeaderProgressRef.current = null
     searchKeyboardOpenedRef.current = false
+    searchSuggestionsRef.current?.scrollTo({ top: 0, behavior: 'instant' })
     const homeContent = homePageRef.current?.querySelector<HTMLElement>('.home-content')
     if (homeContent && searchContentStyleRef.current) {
       homeContent.style.minHeight = searchContentStyleRef.current.minHeight
       homeContent.style.overflowAnchor = searchContentStyleRef.current.overflowAnchor
     }
     searchContentStyleRef.current = null
-  }, [isSearchMode, screen.page])
+  }, [isSearchMode, query, screen.page, searchFocused])
 
   useEffect(() => {
     try {
