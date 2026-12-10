@@ -666,6 +666,8 @@ export default function App() {
     let lastTouchY: number | null = null
     let touchStartedInSearchControl = false
     let touchStartedInSuggestions = false
+    let touchStartedOutsideSearch = false
+    let searchClosedForTouch = false
     const canScrollSuggestions = (container: HTMLElement, deltaY: number) => {
       if (container.scrollHeight <= container.clientHeight + 1) return false
       if (deltaY < 0) return container.scrollTop > 0
@@ -678,6 +680,8 @@ export default function App() {
       touchStartedInSearchControl = target instanceof Element
         && (searchAreaRef.current?.contains(target) || suggestions?.contains(target) || Boolean(target.closest('.did-you-mean')))
       touchStartedInSuggestions = Boolean(suggestions?.contains(target as Node) && event.touches.length === 1)
+      touchStartedOutsideSearch = !touchStartedInSearchControl
+      searchClosedForTouch = false
       if (touchStartedInSuggestions) {
         lastTouchY = event.touches[0].clientY
       } else {
@@ -687,6 +691,10 @@ export default function App() {
     const handleTouchMove = (event: TouchEvent) => {
       const suggestions = searchSuggestionsRef.current
       if (!suggestions || !touchStartedInSuggestions || event.touches.length !== 1) {
+        if (touchStartedOutsideSearch && !searchClosedForTouch) {
+          searchClosedForTouch = true
+          endSearchMode(false, false, false)
+        }
         return
       }
       const currentTouchY = event.touches[0].clientY
@@ -705,6 +713,8 @@ export default function App() {
       if (!touchStartedInSearchControl) endSearchMode(false, false, false)
       touchStartedInSearchControl = false
       touchStartedInSuggestions = false
+      touchStartedOutsideSearch = false
+      searchClosedForTouch = false
       lastTouchY = null
     }
     const handleBackgroundClick = (event: MouseEvent) => {
