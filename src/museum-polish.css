@@ -1400,6 +1400,12 @@
   vertical-align: -0.18em;
 }
 
+/* Search suggestions should travel with the list instead of sticking to the viewport. */
+:root[data-theme] .home-page.is-search-mode .sticky-header-group {
+  position: relative;
+  top: auto;
+}
+
 :root[data-theme="light"] .settings-drawer,
 :root[data-theme="light"] .settings-section,
 :root[data-theme="light"] .backup-panel,
