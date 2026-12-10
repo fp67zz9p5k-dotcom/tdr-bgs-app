@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import type { Category, Facility, RelationshipGraphSettings } from './types'
 import { CATEGORY_DEFINITIONS, getCategoryDefinition, type CategoryId } from './categories'
+import { CategoryIcon } from './CategoryIcon'
 import {
   getBidirectionalRelatedFacilities,
   getBidirectionalRelatedFacilityIds,
@@ -30,7 +31,7 @@ function FacilityImage({ facility, className = '' }: { facility: Facility; class
   const category = getCategoryDefinition(facility.category)
   return photo
     ? <img className={className} src={photo.dataUrl} alt={photo.title || `${facility.name}の写真`} />
-    : <span className={`relationship-placeholder ${className}`} data-category={category.id} aria-label="写真なし"><b aria-hidden="true">{category.icon}</b></span>
+    : <span className={`relationship-placeholder ${className}`} data-category={category.id} aria-label="写真なし"><CategoryIcon categoryId={category.id} size={30} /></span>
 }
 
 function CenterRelationshipView({
@@ -164,7 +165,7 @@ function CenterRelationshipView({
           <small>{getCategoryDefinition(center.category).englishLabel}</small>
           <strong>{center.name}</strong>
           <span className="center-card-area">{center.area || 'エリア未設定'}</span>
-          <span className="center-card-category">{getCategoryDefinition(center.category).icon} {center.category}{center.favorite ? '　★ お気に入り' : ''}</span>
+          <span className="center-card-category"><CategoryIcon categoryId={getCategoryDefinition(center.category).id} size={15} /> {center.category}{center.favorite ? '　★ お気に入り' : ''}</span>
           <span className="center-card-related-count">直接の関連 {related.length}件</span>
         </span>
       </button>
@@ -187,7 +188,7 @@ function CenterRelationshipView({
               aria-expanded={!collapsed.has(category.value)}
               onClick={() => openCategoryFromOverview(category.value, category.id)}
             >
-              <span aria-hidden="true">{category.icon}</span>
+              <CategoryIcon categoryId={category.id} size={16} />
               {category.label} <b>{groupFacilities.length}</b>
             </button>
           ))}
@@ -233,7 +234,7 @@ function CenterRelationshipView({
                           aria-controls={`relationship-category-content-${category.id}`}
                         >
                           <span className="relationship-category-title">
-                            <span className="relationship-category-icon" aria-hidden="true">{category.icon}</span>
+                            <span className="relationship-category-icon"><CategoryIcon categoryId={category.id} size={18} /></span>
                             <strong>{category.label}</strong>
                           </span>
                           <small className="relationship-category-count">（{groupFacilities.length}）</small>
@@ -256,7 +257,7 @@ function CenterRelationshipView({
                               <span>
                                 <strong>{facility.name}</strong>
                                 <small>{facility.area || 'エリア未設定'}</small>
-                                <small>{category.icon} {category.label}</small>
+                                <small><CategoryIcon categoryId={category.id} size={13} /> {category.label}</small>
                               </span>
                             </button>
                             <button type="button" className="related-detail-button" onClick={() => onOpenFacility(facility)}>詳細</button>
@@ -975,7 +976,7 @@ function NodeRelationshipView({
                 }
               }}
             >
-              <span className="node-relationship-node-icon" aria-hidden="true">{getCategoryDefinition(node.facility.category).icon}</span>
+              <span className="node-relationship-node-icon"><CategoryIcon categoryId={getCategoryDefinition(node.facility.category).id} size={18} /></span>
               <span className="node-relationship-node-copy"><strong>{node.facility.name}</strong><small>{getCategoryDefinition(node.facility.category).label}</small></span>
               <button type="button" className="node-relationship-detail-button" onClick={(event) => { event.stopPropagation(); onOpenFacility(node.facility) }}>詳細</button>
             </div>

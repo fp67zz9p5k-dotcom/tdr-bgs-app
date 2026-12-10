@@ -25,6 +25,7 @@ import { RelationshipGraph } from './RelationshipGraph'
 import { getBidirectionalRelatedFacilities, getBidirectionalRelatedFacilityIds } from './relationships'
 import { getParkMapBearing, getResortMapBearing } from './mapOrientation'
 import { CATEGORY_DEFINITIONS, getCategoryDefinition } from './categories'
+import { CategoryIcon, getCategoryIconSvg } from './CategoryIcon'
 import { getAreaDefinitions, getAreaId, getAreaLabel, getParkById, getParkId, isOfficialArea, normalizeAreaName, PARK_AREAS, type AreaId, type ParkId } from './areas'
 import { diagnoseFacilityIntegrity } from './dataIntegrity'
 import {
@@ -2329,11 +2330,11 @@ export default function App() {
                     {facility.photos[0] ? (
                       <img src={facility.photos[0].dataUrl} alt="" />
                     ) : (
-                      <span className={`category-placeholder category-placeholder-${category.id}`} aria-hidden="true">{category.icon}</span>
+                      <span className={`category-placeholder category-placeholder-${category.id}`} aria-hidden="true"><CategoryIcon categoryId={category.id} size={28} /></span>
                     )}
                     <span className="recent-card-body">
                       <strong>{facility.name}</strong>
-                      <small><span className={`category-symbol category-symbol-${category.id}`} aria-hidden="true">{category.icon}</span>{category.label}</small>
+                      <small><CategoryIcon categoryId={category.id} size={14} />{category.label}</small>
                     </span>
                   </button>
                 )
@@ -2397,7 +2398,7 @@ export default function App() {
                                 alt={facility.photos[0].title || `${facility.name}の写真`}
                               />
                             ) : (
-                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span>
+                              <span className={`facility-card-photo category-placeholder category-placeholder-${getCategoryDefinition(facility.category).id}`} aria-hidden="true"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={30} /></span>
                             )}
                             <span className="facility-card-body">
                               <strong><HighlightedText text={facility.name} query={query} /></strong>
@@ -2411,7 +2412,7 @@ export default function App() {
                                 </span>
                               )}
                               <span className="facility-card-bottom">
-                                <span className="category"><span className={`category-symbol category-symbol-${getCategoryDefinition(facility.category).id}`} aria-hidden="true">{getCategoryDefinition(facility.category).icon}</span><HighlightedText text={facility.category} query={query} /></span>
+                                <span className="category"><CategoryIcon categoryId={getCategoryDefinition(facility.category).id} size={14} /><HighlightedText text={facility.category} query={query} /></span>
                                 <span className="facility-related-count">関連施設 {relatedFacilityCountById.get(facility.id) ?? 0}件</span>
                               </span>
                             </span>
@@ -2541,7 +2542,7 @@ function CategoryFilterOptions({
           key={category.id}
           onClick={() => onToggle(category.value)}
         >
-          <span className={`category-symbol category-symbol-${category.id}`} aria-hidden="true">{category.icon}</span>{category.label}
+          <CategoryIcon categoryId={category.id} size={15} />{category.label}
         </button>
       ))}
     </>
@@ -2821,7 +2822,7 @@ const createSharedMapMarker = ({
     pinElement.dataset.categoryId = definition.id
     const iconElement = document.createElement('span')
     iconElement.className = 'map-pin-category-icon'
-    iconElement.textContent = definition.icon
+    iconElement.innerHTML = getCategoryIconSvg(definition.id, 22)
     iconElement.setAttribute('aria-hidden', 'true')
     pinElement.appendChild(iconElement)
   }
@@ -3053,7 +3054,7 @@ function LeafletCanvas({
       } else {
         const emptyElement = document.createElement('span')
         emptyElement.className = 'map-facility-popup-empty'
-        emptyElement.textContent = getCategoryDefinition(facility.category).icon
+        emptyElement.innerHTML = getCategoryIconSvg(getCategoryDefinition(facility.category).id, 28)
         emptyElement.setAttribute('aria-label', '写真なし')
         popupElement.appendChild(emptyElement)
       }
@@ -3065,7 +3066,7 @@ function LeafletCanvas({
       areaElement.textContent = facility.area || 'エリア未設定'
       const categoryElement = document.createElement('small')
       const category = getCategoryDefinition(facility.category)
-      categoryElement.textContent = `${category.icon} ${category.label}${facility.favorite ? '　★ お気に入り' : ''}`
+      categoryElement.innerHTML = `${getCategoryIconSvg(category.id, 15)} ${category.label}${facility.favorite ? '　★ お気に入り' : ''}`
       const detailButton = document.createElement('button')
       detailButton.type = 'button'
       detailButton.textContent = '詳細を開く'
@@ -3336,7 +3337,7 @@ function FacilityView({
           <p className="eyebrow">{category.englishLabel}</p>
           <h1>{facility.name}</h1>
           <p className="view-subtitle">{facility.park} · {facility.area || 'エリア未設定'}</p>
-          <span className="view-category"><span aria-hidden="true">{category.icon}</span>{category.label}</span>
+          <span className="view-category"><CategoryIcon categoryId={category.id} size={16} />{category.label}</span>
         </div>
         <button
           type="button"
@@ -3359,7 +3360,7 @@ function FacilityView({
 
       <div className="view-content">
         <section id="photos" className="detail-gallery-section" aria-label="施設写真">
-          <DetailPhotoGallery photos={facility.photos} facilityName={facility.name} categoryIcon={category.icon} />
+          <DetailPhotoGallery photos={facility.photos} facilityName={facility.name} categoryId={category.id} />
         </section>
 
         <section id="overview" className="view-section">
@@ -3367,7 +3368,7 @@ function FacilityView({
           <dl className="basic-info-card">
             <div><dt>パーク</dt><dd>{facility.park}</dd></div>
             <div><dt>エリア</dt><dd>{facility.area || '未設定'}</dd></div>
-            <div><dt>カテゴリ</dt><dd><span aria-hidden="true">{category.icon}</span> {category.label}</dd></div>
+            <div><dt>カテゴリ</dt><dd><CategoryIcon categoryId={category.id} size={16} /> {category.label}</dd></div>
             <div><dt>登録日</dt><dd>{formatArchiveDate(facility.createdAt)}</dd></div>
             <div><dt>更新日</dt><dd>{formatArchiveDate(facility.updatedAt)}</dd></div>
           </dl>
@@ -3440,11 +3441,11 @@ function FacilityView({
                     {item.photos[0] ? (
                       <img src={item.photos[0].dataUrl} alt={item.photos[0].title || `${item.name}の写真`} />
                     ) : (
-                      <span className="category-placeholder" aria-hidden="true">{itemCategory.icon}</span>
+                      <span className="category-placeholder" aria-hidden="true"><CategoryIcon categoryId={itemCategory.id} size={26} /></span>
                     )}
                     <div>
                       <strong>{item.name}</strong>
-                      <span>{item.area || 'エリア未設定'} · {itemCategory.icon} {itemCategory.label}</span>
+                      <span>{item.area || 'エリア未設定'} · <CategoryIcon categoryId={itemCategory.id} size={13} /> {itemCategory.label}</span>
                     </div>
                   </button>
                 )
@@ -3492,16 +3493,16 @@ function ReadOnlyTextSection({ id, title, entries, numbered = false }: { id: str
 function DetailPhotoGallery({
   photos,
   facilityName,
-  categoryIcon,
+  categoryId,
 }: {
   photos: Photo[]
   facilityName: string
-  categoryIcon: string
+  categoryId: import('./categories').CategoryId
 }) {
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const selected = photos.find((photo) => photo.id === selectedId)
   if (photos.length === 0) {
-    return <div className="detail-photo-placeholder"><span aria-hidden="true">{categoryIcon}</span><strong>写真はまだありません</strong></div>
+    return <div className="detail-photo-placeholder"><CategoryIcon categoryId={categoryId} size={34} /><strong>写真はまだありません</strong></div>
   }
   const mainPhoto = photos[0]
   return (
@@ -3777,7 +3778,7 @@ function FacilityDetail({ initialFacility, allFacilities, isNew, swipeBackSequen
               {CATEGORY_DEFINITIONS.map((category) => (
                 <label key={category.id}>
                   <input type="radio" name="category" checked={facility.category === category.value} onChange={() => update('category', category.value)} />
-                  <span><b aria-hidden="true">{category.icon}</b>{category.label}</span>
+                  <span><CategoryIcon categoryId={category.id} size={16} />{category.label}</span>
                 </label>
               ))}
             </div>

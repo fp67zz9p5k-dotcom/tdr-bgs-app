@@ -1251,6 +1251,41 @@
 :root[data-theme] .home-page .category-placeholder-landmark::after { border-radius: 50% 50% 3px 3px; }
 :root[data-theme] .home-page .category-placeholder-other::after { border-radius: 1px; transform: none; }
 
+:root[data-theme] .category-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.18em;
+}
+
+:root[data-theme="light"] .settings-drawer,
+:root[data-theme="light"] .settings-section,
+:root[data-theme="light"] .backup-panel,
+:root[data-theme="light"] .backup-actions button,
+:root[data-theme="light"] .backup-actions label,
+:root[data-theme="light"] .settings-clear-button {
+  background: #eeece5;
+  color: #263d3a;
+}
+
+:root[data-theme="dark"] .settings-drawer,
+:root[data-theme="dark"] .settings-section,
+:root[data-theme="dark"] .backup-panel,
+:root[data-theme="dark"] .backup-actions button,
+:root[data-theme="dark"] .backup-actions label,
+:root[data-theme="dark"] .settings-clear-button {
+  background: #202f35;
+  color: #e4ece8;
+}
+
+:root[data-theme] .settings-section,
+:root[data-theme] .backup-panel,
+:root[data-theme] .backup-actions button,
+:root[data-theme] .backup-actions label,
+:root[data-theme] .settings-clear-button {
+  border-color: var(--border-color);
+  box-shadow: none;
+}
+
 :root[data-theme] .home-page .home-tools-menu {
   position: relative;
   flex: 0 0 auto;
