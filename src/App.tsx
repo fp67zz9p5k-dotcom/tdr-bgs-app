@@ -488,7 +488,6 @@ export default function App() {
   const [screen, setScreen] = useState<Screen>({ page: 'home' })
   const [query, setQuery] = useState('')
   const [isSearchMode, setIsSearchMode] = useState(false)
-  const [searchOverlayStyle, setSearchOverlayStyle] = useState<CSSProperties>({})
   const [searchFocused, setSearchFocused] = useState(false)
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
 
@@ -578,13 +577,6 @@ export default function App() {
     const availableBottom = Math.min(viewportBottom, navigationTop)
     const availableHeight = Math.max(0, Math.floor(availableBottom - searchInput.getBoundingClientRect().bottom - 8))
     suggestions.style.setProperty('--search-suggestions-max-height', `${availableHeight}px`)
-  }, [])
-
-  const updateSearchOverlayPosition = useCallback(() => {
-    const searchArea = searchAreaRef.current
-    if (!searchArea) return
-    const rect = searchArea.getBoundingClientRect()
-    setSearchOverlayStyle({ top: `${Math.max(0, rect.bottom - 5)}px`, left: `${rect.left}px`, width: `${rect.width}px` })
   }, [])
 
   const handleHomeTouchStart = useCallback((event: ReactTouchEvent<HTMLElement>) => {
@@ -1035,18 +1027,19 @@ export default function App() {
 
     const viewport = window.visualViewport
     const resizeFrame = requestAnimationFrame(updateSearchSuggestionsMaxHeight)
-    updateSearchOverlayPosition()
     viewport?.addEventListener('resize', updateSearchSuggestionsMaxHeight)
     viewport?.addEventListener('scroll', updateSearchSuggestionsMaxHeight)
     window.addEventListener('resize', updateSearchSuggestionsMaxHeight)
+    window.addEventListener('scroll', updateSearchSuggestionsMaxHeight, { passive: true })
     return () => {
       cancelAnimationFrame(resizeFrame)
       viewport?.removeEventListener('resize', updateSearchSuggestionsMaxHeight)
       viewport?.removeEventListener('scroll', updateSearchSuggestionsMaxHeight)
       window.removeEventListener('resize', updateSearchSuggestionsMaxHeight)
+      window.removeEventListener('scroll', updateSearchSuggestionsMaxHeight)
       searchSuggestionsRef.current?.style.removeProperty('--search-suggestions-max-height')
     }
-  }, [hasSearchQuery, screen.page, updateSearchOverlayPosition, updateSearchSuggestionsMaxHeight])
+  }, [hasSearchQuery, screen.page, updateSearchSuggestionsMaxHeight])
 
   useEffect(() => {
     setActiveSuggestionIndex(-1)
@@ -1612,7 +1605,6 @@ export default function App() {
       setHomeHeaderProgress(searchStartHeaderProgressRef.current)
       setIsSearchMode(true)
     }
-    updateSearchOverlayPosition()
     setSearchFocused(true)
   }
 
@@ -2279,11 +2271,10 @@ export default function App() {
               >×</button>
             )}
           </label>
-          {shouldShowSearchResults && createPortal((
+          {shouldShowSearchResults && (
             <div
               ref={searchSuggestionsRef}
-              className="search-suggestions search-suggestions-overlay"
-              style={searchOverlayStyle}
+              className="search-suggestions"
               id="search-suggestions"
               role={searchSuggestions.length > 0 ? 'listbox' : 'region'}
               aria-label={searchSuggestions.length > 0 ? '検索候補' : '検索結果'}
@@ -2337,7 +2328,7 @@ export default function App() {
                 </div>
               )}
             </div>
-          ), document.body)}
+          )}
         </div>
         {homeFilterTrigger}
         </div>
