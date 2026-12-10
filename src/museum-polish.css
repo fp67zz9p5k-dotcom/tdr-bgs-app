@@ -1408,8 +1408,10 @@
 
 :root[data-theme] .search-suggestions-overlay {
   position: fixed;
-  z-index: 1001;
+  z-index: 30;
   max-height: min(70dvh, 560px);
+  pointer-events: auto;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
   touch-action: pan-y;
 }

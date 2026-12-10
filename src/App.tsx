@@ -572,8 +572,8 @@ export default function App() {
     const viewportBottom = viewport
       ? viewport.offsetTop + viewport.height
       : window.innerHeight
-    const navigationTop = homePageRef.current
-      ?.querySelector<HTMLElement>('.primary-bottom-nav')
+    const navigationTop = document
+      .querySelector<HTMLElement>('.primary-bottom-nav')
       ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
     const availableBottom = Math.min(viewportBottom, navigationTop)
     const availableHeight = Math.max(0, Math.floor(availableBottom - searchInput.getBoundingClientRect().bottom - 8))
