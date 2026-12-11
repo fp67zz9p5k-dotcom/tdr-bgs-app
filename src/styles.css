@@ -54,6 +54,11 @@
 * { box-sizing: border-box; }
 html, body, #root { width: 100%; max-width: 100%; min-width: 0; overflow-x: hidden; }
 body { margin: 0; min-height: 100vh; }
+html:has(.home-page.is-search-mode),
+body:has(.home-page.is-search-mode) {
+  overflow-y: hidden;
+  overscroll-behavior: none;
+}
 button, input, textarea { font: inherit; }
 button { cursor: pointer; }
 button > svg { display: block; flex: 0 0 auto; }
@@ -323,6 +328,9 @@ h1 { margin: 0; font-family: Georgia, "Yu Mincho", serif; font-size: clamp(30px,
   background: var(--surface-2, white);
   box-shadow: 0 14px 28px var(--shadow-color, #172b3824);
   animation: search-suggestions-in 130ms ease-out;
+}
+:root[data-theme] .home-page.is-search-mode .search-suggestions {
+  max-height: min(420px, calc(100dvh - 140px - env(safe-area-inset-bottom)));
 }
 .search-suggestion {
   display: grid;
