@@ -1340,6 +1340,11 @@
   color: var(--placeholder-icon-color);
 }
 
+:root[data-theme] .home-page .recent-card > .category-placeholder {
+  background: var(--placeholder-background) url('./assets/contour-placeholder.jpg') center / cover no-repeat !important;
+  color: var(--placeholder-icon-color);
+}
+
 :root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder > .category-placeholder-image {
   filter: none;
 }
