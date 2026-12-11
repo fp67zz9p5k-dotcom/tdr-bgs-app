@@ -1156,7 +1156,12 @@
   display: grid;
   place-items: center;
   background: #d5d8cf;
-  color: var(--accent-blue);
+  color: var(--placeholder-icon-color);
+}
+
+:root[data-theme] .detail-photo-placeholder > .category-icon,
+:root[data-theme] .home-page .facility-card-photo.category-placeholder > .category-icon {
+  color: var(--placeholder-icon-color);
 }
 
 :root[data-theme] .home-page .facility-card-photo.category-placeholder::before,

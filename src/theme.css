@@ -8,6 +8,7 @@
   --border-default: #d4c7b5;
   --border-accent: #b79a6a;
   --accent-blue: #24556b;
+  --placeholder-icon-color: var(--accent-blue);
   --selected-bg: #a87834;
   --selected-text: #fff8e9;
   --danger: #a14334;
@@ -39,6 +40,7 @@
   --border-default: #40535c;
   --border-accent: #7d6746;
   --accent-blue: #39738d;
+  --placeholder-icon-color: var(--accent-blue);
   --selected-bg: #d1a45d;
   --selected-text: #102633;
   --danger: #e69b8e;

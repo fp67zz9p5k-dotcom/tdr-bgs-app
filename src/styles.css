@@ -1103,7 +1103,7 @@ fieldset { margin: 0; padding: 0; border: 0; }
 .maplibregl-popup { z-index: 5; }
 .maplibregl-popup-content { padding: 0; overflow: hidden; border: 2px solid white; border-radius: 13px; background: #fff; box-shadow: 0 7px 22px #172b3855; }
 .map-facility-popup { display: grid; grid-template-columns: 78px minmax(120px, 1fr); min-width: 225px; color: #213e4c; }
-.map-facility-popup > img, .map-facility-popup-empty { display: grid; place-items: center; width: 78px; height: 112px; object-fit: cover; background: linear-gradient(145deg, #e1d8c9, #f3ede3); color: #36586a; font-size: 28px; }
+.map-facility-popup > img, .map-facility-popup-empty { display: grid; place-items: center; width: 78px; height: 112px; object-fit: cover; background: linear-gradient(145deg, #e1d8c9, #f3ede3); color: var(--placeholder-icon-color); font-size: 28px; }
 .map-facility-popup-text { display: flex; min-width: 0; flex-direction: column; gap: 3px; padding: 10px 9px 8px; }
 .map-facility-popup-text strong { display: -webkit-box; overflow: hidden; font-family: Georgia, 'Yu Mincho', serif; font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .map-facility-popup-text small { overflow: hidden; color: #746a5c; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
