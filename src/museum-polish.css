@@ -1302,7 +1302,8 @@
 :root[data-theme] .category-placeholder,
 :root[data-theme] .detail-photo-placeholder,
 :root[data-theme] .relationship-placeholder,
-:root[data-theme] .map-facility-popup-empty {
+:root[data-theme] .map-facility-popup-empty,
+:root[data-theme] .recent-card > .category-placeholder {
   background-color: var(--placeholder-background);
   background-image: url('./assets/contour-placeholder.jpg');
   background-position: center;
@@ -1333,6 +1334,10 @@
 :root[data-theme] .home-page .facility-card-photo.category-placeholder > .category-icon {
   position: relative;
   z-index: 1;
+}
+
+:root[data-theme] .recent-card > .category-placeholder > .category-icon {
+  color: var(--placeholder-icon-color);
 }
 
 :root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder > .category-placeholder-image {
