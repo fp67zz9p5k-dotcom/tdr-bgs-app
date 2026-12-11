@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#153e5c"/>
-  <path d="M112 156h288v236H112z" fill="#f6f2e8"/>
-  <path d="M112 156l144-70 144 70z" fill="#d79b45"/>
-  <path d="M176 210h56v56h-56zm104 0h56v56h-56zm-104 92h56v56h-56zm104 0h56v90h-56z" fill="#153e5c"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#263d3a"/>
+  <g fill="none" stroke="#b29a70" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="184" y="184" width="656" height="656"/>
+    <path d="M184 280h72M184 744h72M768 280h72M768 744h72M280 184v72M744 184v72M280 768v72M744 768v72"/>
+    <circle cx="512" cy="512" r="244"/>
+    <path d="M512 244v536M244 512h536"/>
+  </g>
+  <g fill="#f2f1eb" stroke="#b29a70" stroke-width="14" stroke-linejoin="round">
+    <path d="m512 286 58 168 168 58-168 58-58 168-58-168-168-58 168-58z"/>
+  </g>
+  <g fill="none" stroke="#263d3a" stroke-width="14" stroke-linecap="round">
+    <path d="M512 354v316M354 512h316"/>
+  </g>
+  <circle cx="512" cy="512" r="22" fill="#b29a70"/>
 </svg>
