@@ -562,23 +562,6 @@ export default function App() {
       if (mapNavigationStateGetterRef.current === getter) mapNavigationStateGetterRef.current = null
     }
   }, [])
-  const updateSearchSuggestionsMaxHeight = useCallback(() => {
-    const suggestions = searchSuggestionsRef.current
-    const searchInput = searchInputRef.current
-    if (!suggestions || !searchInput) return
-
-    const viewport = window.visualViewport
-    const viewportBottom = viewport
-      ? viewport.offsetTop + viewport.height
-      : window.innerHeight
-    const navigationTop = document
-      .querySelector<HTMLElement>('.primary-bottom-nav')
-      ?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
-    const availableBottom = Math.min(viewportBottom, navigationTop)
-    const availableHeight = Math.max(0, Math.floor(availableBottom - searchInput.getBoundingClientRect().bottom - 8))
-    suggestions.style.setProperty('--search-suggestions-max-height', `${availableHeight}px`)
-  }, [])
-
   const handleHomeTouchStart = useCallback((event: ReactTouchEvent<HTMLElement>) => {
     if (settingsOpen || isSearchMode || event.touches.length !== 1 || blocksHorizontalSwipe(event.target)) {
       homeSwipeStartRef.current = null
@@ -656,89 +639,6 @@ export default function App() {
   useEffect(() => {
     if (screen.page !== 'home') hasVisitedNonHomeScreenRef.current = true
   }, [screen.page])
-
-  useEffect(() => {
-    if (
-      !isSearchMode
-      || screen.page !== 'home'
-    ) return
-
-    let lastTouchY: number | null = null
-    let touchStartedInSearchControl = false
-    let touchStartedInSuggestions = false
-    let touchStartedOutsideSearch = false
-    let searchClosedForTouch = false
-    const canScrollSuggestions = (container: HTMLElement, deltaY: number) => {
-      if (container.scrollHeight <= container.clientHeight + 1) return false
-      if (deltaY < 0) return container.scrollTop > 0
-      if (deltaY > 0) return container.scrollTop + container.clientHeight < container.scrollHeight - 1
-      return true
-    }
-    const handleTouchStart = (event: TouchEvent) => {
-      const suggestions = searchSuggestionsRef.current
-      const target = event.target
-      touchStartedInSearchControl = target instanceof Element
-        && (searchAreaRef.current?.contains(target) || suggestions?.contains(target) || Boolean(target.closest('.did-you-mean')))
-      touchStartedInSuggestions = Boolean(suggestions?.contains(target as Node) && event.touches.length === 1)
-      touchStartedOutsideSearch = !touchStartedInSearchControl
-      searchClosedForTouch = false
-      if (touchStartedInSuggestions) {
-        lastTouchY = event.touches[0].clientY
-      } else {
-        lastTouchY = null
-      }
-    }
-    const handleTouchMove = (event: TouchEvent) => {
-      const suggestions = searchSuggestionsRef.current
-      if (!suggestions || !touchStartedInSuggestions || event.touches.length !== 1) {
-        if (touchStartedOutsideSearch && !searchClosedForTouch) {
-          searchClosedForTouch = true
-          endSearchMode(false, false, false)
-        }
-        return
-      }
-      const currentTouchY = event.touches[0].clientY
-      const scrollDelta = lastTouchY === null ? 0 : lastTouchY - currentTouchY
-      lastTouchY = currentTouchY
-      if (scrollDelta === 0) return
-      if (!canScrollSuggestions(suggestions, scrollDelta)) event.preventDefault()
-    }
-    const handleWheel = (event: WheelEvent) => {
-      const suggestions = searchSuggestionsRef.current
-      if (suggestions?.contains(event.target as Node) && !canScrollSuggestions(suggestions, event.deltaY)) {
-        event.preventDefault()
-      }
-    }
-    const handleTouchEnd = () => {
-      if (!touchStartedInSearchControl) endSearchMode(false, false, false)
-      touchStartedInSearchControl = false
-      touchStartedInSuggestions = false
-      touchStartedOutsideSearch = false
-      searchClosedForTouch = false
-      lastTouchY = null
-    }
-    const handleBackgroundClick = (event: MouseEvent) => {
-      const target = event.target
-      const isSearchControl = target instanceof Element
-        && (searchAreaRef.current?.contains(target) || searchSuggestionsRef.current?.contains(target) || Boolean(target.closest('.did-you-mean')))
-      if (!isSearchControl) {
-        endSearchMode(false, false, false)
-      }
-    }
-
-    document.addEventListener('touchstart', handleTouchStart, { passive: true })
-    document.addEventListener('touchmove', handleTouchMove, { passive: false })
-    document.addEventListener('touchend', handleTouchEnd, { passive: true })
-    document.addEventListener('wheel', handleWheel, { passive: false })
-    document.addEventListener('click', handleBackgroundClick, true)
-    return () => {
-      document.removeEventListener('touchstart', handleTouchStart)
-      document.removeEventListener('touchmove', handleTouchMove)
-      document.removeEventListener('touchend', handleTouchEnd)
-      document.removeEventListener('wheel', handleWheel)
-      document.removeEventListener('click', handleBackgroundClick, true)
-    }
-  }, [isSearchMode, screen.page])
 
   useEffect(() => {
     if (!isSearchMode || screen.page !== 'home') {
@@ -904,7 +804,6 @@ export default function App() {
     searchStartScrollYRef.current = null
     searchStartHeaderProgressRef.current = null
     searchKeyboardOpenedRef.current = false
-    searchSuggestionsRef.current?.scrollTo({ top: 0, behavior: 'instant' })
     const homeContent = homePageRef.current?.querySelector<HTMLElement>('.home-content')
     if (homeContent && searchContentStyleRef.current) {
       homeContent.style.minHeight = searchContentStyleRef.current.minHeight
@@ -1028,28 +927,6 @@ export default function App() {
     if (!query.trim()) return []
     return rankedSearchMatches
   }, [query, rankedSearchMatches])
-
-  useEffect(() => {
-    if (
-      !hasSearchQuery
-      || screen.page !== 'home'
-    ) return
-
-    const viewport = window.visualViewport
-    const resizeFrame = requestAnimationFrame(updateSearchSuggestionsMaxHeight)
-    viewport?.addEventListener('resize', updateSearchSuggestionsMaxHeight)
-    viewport?.addEventListener('scroll', updateSearchSuggestionsMaxHeight)
-    window.addEventListener('resize', updateSearchSuggestionsMaxHeight)
-    window.addEventListener('scroll', updateSearchSuggestionsMaxHeight, { passive: true })
-    return () => {
-      cancelAnimationFrame(resizeFrame)
-      viewport?.removeEventListener('resize', updateSearchSuggestionsMaxHeight)
-      viewport?.removeEventListener('scroll', updateSearchSuggestionsMaxHeight)
-      window.removeEventListener('resize', updateSearchSuggestionsMaxHeight)
-      window.removeEventListener('scroll', updateSearchSuggestionsMaxHeight)
-      searchSuggestionsRef.current?.style.removeProperty('--search-suggestions-max-height')
-    }
-  }, [hasSearchQuery, screen.page, updateSearchSuggestionsMaxHeight])
 
   useEffect(() => {
     setActiveSuggestionIndex(-1)
@@ -1485,6 +1362,7 @@ export default function App() {
 
   const selectSearchSuggestion = (facility: Facility) => {
     setIsSearchMode(false)
+    setQuery('')
     setSearchFocused(false)
     setIsKeyboardVisible(false)
     setActiveSuggestionIndex(-1)
@@ -2285,9 +2163,6 @@ export default function App() {
             <div
               ref={searchSuggestionsRef}
               className="search-suggestions"
-              onTouchStart={(event) => event.stopPropagation()}
-              onTouchMove={(event) => event.stopPropagation()}
-              onTouchEnd={(event) => event.stopPropagation()}
               id="search-suggestions"
               role={searchSuggestions.length > 0 ? 'listbox' : 'region'}
               aria-label={searchSuggestions.length > 0 ? '検索候補' : '検索結果'}
@@ -2474,6 +2349,7 @@ export default function App() {
         active="home"
         onNavigate={(page) => {
           if (page === 'home') {
+            endSearchMode(true, false, false)
             const scrollContainer = document.scrollingElement
             if (scrollContainer && scrollContainer.scrollTop > 0) {
               scrollContainer.scrollTo({ top: 0, behavior: 'smooth' })
