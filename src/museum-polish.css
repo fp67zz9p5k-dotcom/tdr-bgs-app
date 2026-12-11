@@ -1155,7 +1155,7 @@
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: #d5d8cf;
+  background: var(--placeholder-background);
   color: var(--placeholder-icon-color);
 }
 
@@ -1327,7 +1327,7 @@
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
-  filter: brightness(.93) contrast(.96) saturate(.82);
+  filter: none;
 }
 
 :root[data-theme] .home-page .facility-card-photo.category-placeholder > .category-icon {
@@ -1336,7 +1336,7 @@
 }
 
 :root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder > .category-placeholder-image {
-  filter: brightness(.52) contrast(1.04) saturate(.72);
+  filter: none;
 }
 
 /* Keep category marks consistent across archive, detail, recent, and relationship views. */
