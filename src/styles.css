@@ -312,7 +312,7 @@ h1 { margin: 0; font-family: Georgia, "Yu Mincho", serif; font-size: clamp(30px,
 .search-suggestions {
   position: absolute;
   z-index: 1;
-  top: calc(100% + 10px);
+  top: calc(100% + 4px);
   right: 0;
   left: 0;
   display: grid;
