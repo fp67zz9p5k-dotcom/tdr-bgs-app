@@ -1328,6 +1328,7 @@
   height: 100%;
   border-radius: inherit;
   object-fit: cover;
+  opacity: 0;
   filter: none;
 }
 
@@ -1342,7 +1343,15 @@
 
 :root[data-theme] .home-page .recent-card > .category-placeholder {
   background: var(--placeholder-background) url('./assets/contour-placeholder.jpg') center / cover no-repeat !important;
+  background-blend-mode: normal !important;
   color: var(--placeholder-icon-color);
+}
+
+:root[data-theme] .detail-photo-placeholder,
+:root[data-theme] .home-page .facility-card-photo.category-placeholder,
+:root[data-theme] .map-facility-popup-empty {
+  background: var(--placeholder-background) url('./assets/contour-placeholder.jpg') center / cover no-repeat !important;
+  background-blend-mode: normal !important;
 }
 
 :root[data-theme="dark"] .home-page .facility-card-photo.category-placeholder > .category-placeholder-image {
