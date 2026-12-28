@@ -1699,8 +1699,10 @@
 }
 
 :root[data-theme] .home-page .category-filter button.active,
+:root[data-theme] .home-page .expanded-category-grid button.active,
 :root[data-theme] .map-page .park-switch button.active,
 :root[data-theme] .map-page .map-filter-button.active,
+:root[data-theme] .map-filter-sheet .expanded-category-grid button.active,
 :root[data-theme] .map-filter-sheet .category-filter button.active {
   border-color: var(--atlas-control-selected);
   background: var(--atlas-control-selected);
@@ -1735,6 +1737,8 @@
 
 /* Keep selected categories and sheet footers aligned with the same surface hierarchy. */
 :root[data-theme] .home-page .filter-sheet-panel .category-filter button.active,
+:root[data-theme] .home-page .filter-sheet-panel .expanded-category-grid button.active,
+:root[data-theme] .map-filter-sheet .expanded-category-grid button.active,
 :root[data-theme] .map-filter-sheet .category-filter button.active {
   border-color: var(--atlas-control-selected);
   background: var(--atlas-control-selected);
