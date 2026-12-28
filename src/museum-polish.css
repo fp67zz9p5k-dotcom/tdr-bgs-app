@@ -1649,3 +1649,123 @@
   font-size: 28px;
   line-height: 1;
 }
+
+/* Modern Atlas system application: shared controls and surfaces. */
+:root[data-theme] {
+  --control-height: var(--tap-target-min-size);
+  --control-radius: var(--radius-medium);
+  --content-gutter: var(--spacing-4);
+  --section-gap: var(--spacing-6);
+}
+
+:root[data-theme] body {
+  font-size: var(--typography-body-size);
+  line-height: var(--typography-body-line);
+}
+
+:root[data-theme] button:not(.add-button):not(.edit-fab):not(.map-floating-filter-button):not(.map-coordinate-pin):not(.settings-menu-button),
+:root[data-theme] input,
+:root[data-theme] select,
+:root[data-theme] textarea {
+  min-height: var(--control-height);
+  border-radius: var(--control-radius);
+}
+
+:root[data-theme] button:not(.add-button):not(.edit-fab):not(.map-floating-filter-button):not(.map-coordinate-pin):not(.settings-menu-button):focus-visible,
+:root[data-theme] input:focus-visible,
+:root[data-theme] select:focus-visible,
+:root[data-theme] textarea:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+:root[data-theme] .content,
+:root[data-theme] .view-content,
+:root[data-theme] .map-content {
+  padding-inline: var(--content-gutter);
+}
+
+:root[data-theme] .section-heading,
+:root[data-theme] .view-section,
+:root[data-theme] .settings-section {
+  margin-block: var(--section-gap);
+}
+
+:root[data-theme] .facility-card,
+:root[data-theme] .recent-card,
+:root[data-theme] .view-card,
+:root[data-theme] .basic-info-card,
+:root[data-theme] .prop-view-card,
+:root[data-theme] .related-view-card,
+:root[data-theme] .relationship-category-group,
+:root[data-theme] .map-selected-card {
+  border-radius: var(--radius-medium);
+  border-color: var(--color-border);
+  background: var(--color-surface);
+  box-shadow: none;
+}
+
+:root[data-theme] .facility-card-body,
+:root[data-theme] .view-card,
+:root[data-theme] .prop-view-card,
+:root[data-theme] .related-view-card,
+:root[data-theme] .settings-section {
+  padding: var(--spacing-4);
+}
+
+:root[data-theme] .facility-meta,
+:root[data-theme] .recent-card-body small,
+:root[data-theme] .facility-related-count,
+:root[data-theme] .view-category,
+:root[data-theme] .detail-subtitle,
+:root[data-theme] .map-facility-popup-text small {
+  font-size: var(--typography-secondary-size);
+  color: var(--color-text-secondary);
+}
+
+:root[data-theme] .view-card p,
+:root[data-theme] .prop-view-card p,
+:root[data-theme] .text-entry-card p,
+:root[data-theme] .main-photo-caption p {
+  font-size: var(--typography-body-size);
+  line-height: var(--typography-body-line);
+}
+
+:root[data-theme] .open-filter-sheet,
+:root[data-theme] .home-sort-control select,
+:root[data-theme] .random-discovery-button,
+:root[data-theme] .map-filter-button,
+:root[data-theme] .filter-sheet-apply,
+:root[data-theme] .filter-sheet-close {
+  min-height: var(--control-height);
+  padding-inline: var(--spacing-4);
+  border-radius: var(--control-radius);
+}
+
+:root[data-theme] .primary-bottom-nav button {
+  min-height: var(--control-height);
+  padding: var(--spacing-1) var(--spacing-2);
+}
+
+:root[data-theme] .settings-drawer,
+:root[data-theme] .filter-sheet,
+:root[data-theme] .map-filter-sheet,
+:root[data-theme] .node-relationship-facility-sheet {
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+}
+
+@media (min-width: 600px) {
+  :root[data-theme] .content,
+  :root[data-theme] .view-content,
+  :root[data-theme] .map-content {
+    padding-inline: var(--spacing-6);
+  }
+}
+
+@media (min-width: 960px) {
+  :root[data-theme] .content,
+  :root[data-theme] .view-content,
+  :root[data-theme] .map-content {
+    padding-inline: var(--spacing-8);
+  }
+}
