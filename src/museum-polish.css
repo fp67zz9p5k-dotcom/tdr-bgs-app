@@ -1649,3 +1649,86 @@
   font-size: 28px;
   line-height: 1;
 }
+
+/* Modern Atlas operation surfaces: color-only alignment for list and map controls. */
+:root[data-theme="light"] {
+  --atlas-control-surface: #e5e4dc;
+  --atlas-control-surface-muted: #f2f1eb;
+  --atlas-control-border: #c9c4b7;
+  --atlas-control-text: #263d3a;
+  --atlas-control-selected: #263d3a;
+  --atlas-control-selected-text: #f2f1eb;
+  --atlas-control-accent: #b29a70;
+}
+
+:root[data-theme="dark"] {
+  --atlas-control-surface: #1d2b2a;
+  --atlas-control-surface-muted: #243534;
+  --atlas-control-border: #536663;
+  --atlas-control-text: #e8eee9;
+  --atlas-control-selected: #31534d;
+  --atlas-control-selected-text: #f4f1e8;
+  --atlas-control-accent: #c0a879;
+}
+
+:root[data-theme] .home-page .open-filter-sheet,
+:root[data-theme] .home-page .home-sort-control,
+:root[data-theme] .home-page .home-sort-control select,
+:root[data-theme] .home-page .category-filter button,
+:root[data-theme] .map-page .park-switch button,
+:root[data-theme] .map-page .map-filter-button,
+:root[data-theme] .map-filter-sheet .category-filter button,
+:root[data-theme] .map-filter-sheet .map-filter-actions button {
+  border-color: var(--atlas-control-border);
+  background: var(--atlas-control-surface-muted);
+  color: var(--atlas-control-text);
+}
+
+:root[data-theme] .home-page .filter-panel,
+:root[data-theme] .filter-sheet,
+:root[data-theme] .map-filter-sheet {
+  border-color: var(--atlas-control-border);
+  background: var(--atlas-control-surface);
+}
+
+:root[data-theme] .home-page .open-filter-sheet > span,
+:root[data-theme] .home-page .open-filter-sheet > small,
+:root[data-theme] .home-page .home-sort-control > span,
+:root[data-theme] .map-page .map-filter-button > span {
+  color: var(--atlas-control-accent);
+}
+
+:root[data-theme] .home-page .category-filter button.active,
+:root[data-theme] .map-page .park-switch button.active,
+:root[data-theme] .map-page .map-filter-button.active,
+:root[data-theme] .map-filter-sheet .category-filter button.active {
+  border-color: var(--atlas-control-selected);
+  background: var(--atlas-control-selected);
+  color: var(--atlas-control-selected-text);
+}
+
+:root[data-theme] .map-page .map-floating-filter-button {
+  border-color: var(--atlas-control-border);
+  background: var(--atlas-control-surface-muted);
+  color: var(--atlas-control-text);
+}
+
+:root[data-theme] .map-page .map-floating-filter-button.active {
+  border-color: var(--atlas-control-selected);
+  background: var(--atlas-control-selected);
+  color: var(--atlas-control-selected-text);
+}
+
+:root[data-theme] .map-filter-sheet > header > button,
+:root[data-theme] .map-filter-sheet-handle,
+:root[data-theme] .filter-sheet-handle span {
+  background: var(--atlas-control-surface-muted);
+  color: var(--atlas-control-text);
+}
+
+:root[data-theme] .map-filter-sheet .map-filter-done,
+:root[data-theme] .filter-sheet-apply {
+  border-color: var(--atlas-control-accent);
+  background: var(--atlas-control-selected);
+  color: var(--atlas-control-selected-text);
+}
