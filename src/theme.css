@@ -69,46 +69,6 @@
   color: var(--text-primary);
 }
 
-/* Modern Atlas semantic tokens.
-   The legacy aliases above remain available for compatibility; these tokens
-   provide one stable vocabulary without changing the effective palette. */
-:root[data-theme] {
-  --color-background: var(--app-bg);
-  --color-surface: var(--surface-2);
-  --color-surface-raised: var(--surface-3);
-  --color-primary: var(--header-bg);
-  --color-secondary: var(--accent-blue);
-  --color-accent: var(--accent-gold);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-text-muted: var(--text-muted);
-  --color-border: var(--border-default);
-  --color-border-strong: var(--border-strong);
-
-  --spacing-1: 4px;
-  --spacing-2: 8px;
-  --spacing-3: 12px;
-  --spacing-4: 16px;
-  --spacing-5: 20px;
-  --spacing-6: 24px;
-  --spacing-7: 32px;
-  --spacing-8: 40px;
-  --spacing-9: 48px;
-  --spacing-10: 64px;
-
-  --typography-body-size: 16px;
-  --typography-body-line: 1.6;
-  --typography-secondary-size: 14px;
-  --typography-caption-size: 12px;
-  --typography-heading-weight: 700;
-
-  --radius-small: 8px;
-  --radius-medium: 12px;
-  --radius-large: 16px;
-  --border-subtle: 1px solid var(--color-border);
-  --tap-target-min-size: 44px;
-}
-
 :root[data-theme] body,
 :root[data-theme] .app-shell,
 :root[data-theme] .relationship-page {
