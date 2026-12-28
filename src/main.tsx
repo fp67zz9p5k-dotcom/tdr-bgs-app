@@ -5,7 +5,6 @@ import './styles.css'
 import './relationship-polish.css'
 import './theme.css'
 import './museum-polish.css'
-import './modern-atlas-plus.css'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
