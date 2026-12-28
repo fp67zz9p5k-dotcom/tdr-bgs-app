@@ -1732,3 +1732,23 @@
   background: var(--atlas-control-selected);
   color: var(--atlas-control-selected-text);
 }
+
+/* Keep selected categories and sheet footers aligned with the same surface hierarchy. */
+:root[data-theme] .home-page .filter-sheet-panel .category-filter button.active,
+:root[data-theme] .map-filter-sheet .category-filter button.active {
+  border-color: var(--atlas-control-selected);
+  background: var(--atlas-control-selected);
+  color: var(--atlas-control-selected-text);
+}
+
+:root[data-theme="light"] .filter-sheet-actions,
+:root[data-theme="light"] .map-filter-actions {
+  border-top-color: var(--atlas-control-border);
+  background: var(--atlas-control-surface-muted);
+}
+
+:root[data-theme="dark"] .filter-sheet-actions,
+:root[data-theme="dark"] .map-filter-actions {
+  border-top-color: var(--atlas-control-border);
+  background: var(--atlas-control-surface);
+}
