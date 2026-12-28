@@ -461,8 +461,10 @@ const getFuzzyNameScore = (query: string, name: string) => {
 }
 
 type ThemePreference = 'light' | 'dark' | 'system'
+type DesignPreference = 'modern-atlas' | 'modern-atlas-plus'
 
 const THEME_STORAGE_KEY = 'tdr-bgs-theme'
+const DESIGN_STORAGE_KEY = 'tdr-bgs-design'
 
 const readThemePreference = (): ThemePreference => {
   try {
@@ -481,6 +483,16 @@ const applyThemePreference = (preference: ThemePreference) => {
   document.documentElement.style.colorScheme = resolvedTheme
   document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
     ?.setAttribute('content', resolvedTheme === 'dark' ? '#0b2536' : '#153e5c')
+}
+
+const readDesignPreference = (): DesignPreference => {
+  try {
+    return localStorage.getItem(DESIGN_STORAGE_KEY) === 'modern-atlas-plus'
+      ? 'modern-atlas-plus'
+      : 'modern-atlas'
+  } catch {
+    return 'modern-atlas'
+  }
 }
 
 export default function App() {
@@ -526,6 +538,7 @@ export default function App() {
   const [homeHeaderProgress, setHomeHeaderProgress] = useState(0)
   const [swipeBackSequence, setSwipeBackSequence] = useState(0)
   const [themePreference, setThemePreference] = useState<ThemePreference>(readThemePreference)
+  const [designPreference, setDesignPreference] = useState<DesignPreference>(readDesignPreference)
   const [relationshipSettings, setRelationshipSettings] = useState<RelationshipGraphSettings>(defaultRelationshipGraphSettings)
   const [mapFilterSettings, setMapFilterSettings] = useState<MapFilterSettings>(defaultMapFilterSettings)
   const mapReturnStateRef = useRef<MapReturnState | null>(readMapReturnState())
@@ -823,6 +836,15 @@ export default function App() {
     media.addEventListener('change', handleChange)
     return () => media.removeEventListener('change', handleChange)
   }, [themePreference])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(DESIGN_STORAGE_KEY, designPreference)
+    } catch {
+      // Storage can be unavailable in private browsing; the design still applies for this session.
+    }
+    document.documentElement.dataset.design = designPreference
+  }, [designPreference])
 
   useEffect(() => {
     const handlePopState = (event: PopStateEvent) => {
@@ -2051,6 +2073,28 @@ export default function App() {
                     className={themePreference === value ? 'active' : ''}
                     aria-pressed={themePreference === value}
                     onClick={() => setThemePreference(value)}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </section>
+            <section className="settings-section">
+              <div className="settings-section-heading">
+                <span aria-hidden="true">▦</span>
+                <div><strong>デザイン切り替え</strong><small>画面全体の情報整理と操作感を切り替えます</small></div>
+              </div>
+              <div className="theme-options design-options" role="group" aria-label="デザイン切り替え">
+                {([
+                  ['modern-atlas', 'Modern Atlas'],
+                  ['modern-atlas-plus', 'Modern Atlas Plus'],
+                ] as const).map(([value, label]) => (
+                  <button
+                    type="button"
+                    key={value}
+                    className={designPreference === value ? 'active' : ''}
+                    aria-pressed={designPreference === value}
+                    onClick={() => setDesignPreference(value)}
                   >
                     {label}
                   </button>
