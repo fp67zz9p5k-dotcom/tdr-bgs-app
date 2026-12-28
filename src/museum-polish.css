@@ -1448,8 +1448,8 @@
 :root[data-theme="dark"] .backup-actions button,
 :root[data-theme="dark"] .backup-actions label,
 :root[data-theme="dark"] .settings-clear-button {
-  background: #202f35;
-  color: #e4ece8;
+  background: var(--bg-card);
+  color: var(--text-primary);
 }
 
 :root[data-theme] .settings-section,
@@ -1648,6 +1648,81 @@
   margin: 0;
   font-size: 28px;
   line-height: 1;
+}
+
+/* Keep the add/edit form on the same dark surfaces as the rest of the app. */
+:root[data-theme="dark"] .facility-edit-page,
+:root[data-theme="dark"] .facility-edit-page .detail-form {
+  background: var(--bg-app);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .facility-edit-page .form-section,
+:root[data-theme="dark"] .facility-edit-page .repeat-item,
+:root[data-theme="dark"] .facility-edit-page .check-row,
+:root[data-theme="dark"] .facility-edit-page .photo-card,
+:root[data-theme="dark"] .facility-edit-page .photo-drop-zone,
+:root[data-theme="dark"] .facility-edit-page .category-options span {
+  border-color: var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .facility-edit-page .detail-form input[type="text"],
+:root[data-theme="dark"] .facility-edit-page .detail-form label > input:not([type]),
+:root[data-theme="dark"] .facility-edit-page .detail-form textarea,
+:root[data-theme="dark"] .facility-edit-page .detail-form select {
+  border-color: var(--border-default);
+  background: var(--surface-2);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .facility-edit-page .detail-form select:disabled {
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .facility-edit-page .detail-form label > span,
+:root[data-theme="dark"] .facility-edit-page .detail-form legend,
+:root[data-theme="dark"] .facility-edit-page .field-label,
+:root[data-theme="dark"] .facility-edit-page .form-section h2,
+:root[data-theme="dark"] .facility-edit-page .form-section h3 {
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .facility-edit-page .form-section,
+:root[data-theme="dark"] .facility-edit-page .repeat-item,
+:root[data-theme="dark"] .facility-edit-page .photo-card,
+:root[data-theme="dark"] .facility-edit-page .check-row,
+:root[data-theme="dark"] .facility-edit-page .category-options span,
+:root[data-theme="dark"] .facility-edit-page .photo-drop-zone,
+:root[data-theme="dark"] .facility-edit-page .photo-placeholder {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+:root[data-theme="dark"] .facility-edit-page .photo-drop-zone,
+:root[data-theme="dark"] .facility-edit-page .photo-placeholder {
+  color: var(--text-secondary);
+}
+
+:root[data-theme="dark"] .facility-edit-page .photo-placeholder p,
+:root[data-theme="dark"] .facility-edit-page .field-note,
+:root[data-theme="dark"] .facility-edit-page .check-row small {
+  color: var(--text-muted);
+}
+
+:root[data-theme="dark"] .settings-overlay,
+:root[data-theme="dark"] .settings-drawer,
+:root[data-theme="dark"] .settings-section,
+:root[data-theme="dark"] .backup-panel {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .settings-section,
+:root[data-theme="dark"] .backup-panel {
+  border-color: var(--border-color);
 }
 
 /* Modern Atlas operation surfaces: color-only alignment for list and map controls. */
