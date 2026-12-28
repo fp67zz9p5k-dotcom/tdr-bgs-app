@@ -1754,11 +1754,26 @@
 :root[data-theme="light"] .filter-sheet-actions,
 :root[data-theme="light"] .map-filter-actions {
   border-top-color: var(--atlas-control-border);
-  background: var(--atlas-control-surface-muted);
+  background: var(--atlas-control-surface);
 }
 
 :root[data-theme="dark"] .filter-sheet-actions,
 :root[data-theme="dark"] .map-filter-actions {
   border-top-color: var(--atlas-control-border);
   background: var(--atlas-control-surface);
+}
+
+:root[data-theme] .filter-sheet-apply,
+:root[data-theme] .map-filter-sheet .map-filter-done {
+  border-color: var(--atlas-control-selected);
+  background: var(--atlas-control-selected);
+  color: var(--atlas-control-selected-text);
+  box-shadow: none;
+}
+
+:root[data-theme] .filter-sheet-reset,
+:root[data-theme] .map-filter-sheet .map-filter-reset {
+  border-color: var(--atlas-control-border);
+  background: transparent;
+  color: var(--atlas-control-text);
 }
