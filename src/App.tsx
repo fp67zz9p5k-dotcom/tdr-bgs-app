@@ -1895,14 +1895,6 @@ export default function App() {
           onBack={handleRelationshipsBack}
           onOpenFacility={(facility) => openFacility(facility, 'relationships')}
         />
-        <PrimaryBottomNavigation
-          active="relationships"
-          onNavigate={(page) => {
-            if (page === 'map') resetMapExploration()
-            if (page === 'home') openHomeFresh()
-            else navigateForward({ page })
-          }}
-        />
       </>
     )
   }
@@ -2320,7 +2312,7 @@ export default function App() {
   )
 }
 
-type PrimaryNavigationPage = 'home' | 'map' | 'relationships'
+type PrimaryNavigationPage = 'home' | 'map'
 
 function PrimaryBottomNavigation({
   active,
@@ -2332,7 +2324,6 @@ function PrimaryBottomNavigation({
   const items: Array<{ page: PrimaryNavigationPage; label: string }> = [
     { page: 'home', label: '一覧' },
     { page: 'map', label: 'マップ' },
-    { page: 'relationships', label: '関係図' },
   ]
 
   return (
@@ -2363,10 +2354,6 @@ function PrimaryNavigationIcon({ page }: { page: PrimaryNavigationPage }) {
       {page === 'map' && <>
         <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v13.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 20.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0l-4.212 2.106z" />
         <path d="M15 5.5v15" /><path d="M9 3.5v15" />
-      </>}
-      {page === 'relationships' && <>
-        <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
-        <circle cx="12" cy="12" r="10" />
       </>}
     </svg>
   )
