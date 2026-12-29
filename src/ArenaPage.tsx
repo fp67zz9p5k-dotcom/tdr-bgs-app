@@ -29,7 +29,7 @@ export function ArenaPage({ onBack, onOpenFacility }: Props) {
   const [revealIndex, setRevealIndex] = useState(3)
   const [editingDeck, setEditingDeck] = useState<ArenaCardRef[]>([])
   const [match, setMatch] = useState<ArenaMatchState | null>(null)
-  const [difficulty, setDifficulty] = useState<'EASY' | 'NORMAL' | 'HARD'>('NORMAL')
+  const [difficulty, setDifficulty] = useState<'EASY' | 'NORMAL' | 'HARD'>('EASY')
   const [selectedCard, setSelectedCard] = useState<ArenaCardRef | null>(null)
   const [reward, setReward] = useState<{ points: number; balance: number; unlocked: string | null } | null>(null)
 

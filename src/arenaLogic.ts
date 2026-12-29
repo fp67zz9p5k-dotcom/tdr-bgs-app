@@ -160,17 +160,23 @@ export const validateDeck = (
   return errors
 }
 
-export const getArenaBattleDeck = (progress: Pick<ArenaProgress, 'deck' | 'initialDeck'>, facilities: readonly Facility[]): ArenaCardRef[] | null => {
+const sameCardSet = (left: readonly ArenaCardRef[], right: readonly ArenaCardRef[]) => {
+  if (left.length !== right.length) return false
+  const rightKeys = right.map(cardKey).sort()
+  return left.map(cardKey).sort().every((key, index) => key === rightKeys[index])
+}
+
+export const getArenaBattleDeck = (progress: Pick<ArenaProgress, 'deck' | 'initialDeck'> & Partial<Pick<ArenaProgress, 'ownedCards'>>, facilities: readonly Facility[]): ArenaCardRef[] | null => {
   return getArenaBattleDeckDecision(progress, facilities).deck
 }
 
 export const getArenaBattleDeckDecision = (
-  progress: Pick<ArenaProgress, 'deck' | 'initialDeck'>,
+  progress: Pick<ArenaProgress, 'deck' | 'initialDeck'> & Partial<Pick<ArenaProgress, 'ownedCards'>>,
   facilities: readonly Facility[],
 ): { deck: ArenaCardRef[] | null; source: 'saved' | 'initial' | 'invalid-saved'; errors: string[] } => {
-  const hasSavedDeck = progress.deck.length > 0
+  const hasSavedDeck = progress.deck.length > 0 && !sameCardSet(progress.deck, progress.initialDeck)
   if (hasSavedDeck) {
-    const errors = validateDeck(progress.deck, progress.deck, facilities)
+    const errors = validateDeck(progress.deck, progress.ownedCards ?? progress.deck, facilities)
     return errors.length === 0 ? { deck: [...progress.deck], source: 'saved', errors: [] } : { deck: null, source: 'invalid-saved', errors }
   }
   const initial = repairInitialDeck(progress.initialDeck, facilities)
