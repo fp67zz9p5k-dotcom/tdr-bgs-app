@@ -29,6 +29,7 @@ import { CategoryIcon, getCategoryIconSvg } from './CategoryIcon'
 import contourPlaceholderUrl from './assets/contour-placeholder.jpg'
 import { getAreaDefinitions, getAreaId, getAreaLabel, getParkById, getParkId, isOfficialArea, normalizeAreaName, PARK_AREAS, type AreaId, type ParkId } from './areas'
 import { diagnoseFacilityIntegrity } from './dataIntegrity'
+import { ArenaPage } from './ArenaPage'
 import {
   createProp,
   createTextEntry,
@@ -45,7 +46,7 @@ import {
   type TextEntry,
 } from './types'
 
-type ReturnPage = 'home' | 'map' | 'relationships'
+type ReturnPage = 'home' | 'map' | 'arena'
 type MapMode = Park | 'resort'
 type MapAffiliation = 'land' | 'sea' | 'external'
 type PhotoCompressionState = {
@@ -67,7 +68,7 @@ type BackupImportDraft = {
 type Screen =
   | { page: 'home' }
   | { page: 'map' }
-  | { page: 'relationships' }
+  | { page: 'arena' }
   | { page: 'view'; facility: Facility; returnTo: ReturnPage; mapReturnState?: MapReturnState }
   | { page: 'edit'; facility: Facility; isNew: boolean; returnTo: ReturnPage }
 
@@ -95,7 +96,7 @@ type HomeReturnState = {
 type NavigationEntry =
   | { page: 'home' }
   | { page: 'map'; mapReturnState: MapReturnState | null }
-  | { page: 'relationships' }
+  | { page: 'arena' }
   | { page: 'view'; facilityId: string; returnTo: ReturnPage; mapReturnState?: MapReturnState }
   | { page: 'edit'; facilityId: string; isNew: boolean; returnTo: ReturnPage }
 
@@ -491,17 +492,6 @@ export default function App() {
   const [searchFocused, setSearchFocused] = useState(false)
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false)
 
-  useLayoutEffect(() => {
-    if (screen.page !== 'relationships') return
-
-    document.documentElement.classList.add('relationship-page-active')
-    document.body.classList.add('relationship-page-active')
-
-    return () => {
-      document.documentElement.classList.remove('relationship-page-active')
-      document.body.classList.remove('relationship-page-active')
-    }
-  }, [screen.page])
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1)
   const [favoriteOnly, setFavoriteOnly] = useState(false)
   const [selectedPark, setSelectedPark] = useState<ParkId | ''>('')
@@ -1528,7 +1518,7 @@ export default function App() {
   swipeBackActionRef.current = () => {
     if (screen.page === 'view') handleViewBack()
     else if (screen.page === 'map') handleMapBack()
-    else if (screen.page === 'relationships') handleRelationshipsBack()
+    else if (screen.page === 'arena') handleRelationshipsBack()
     else if (screen.page === 'edit') setSwipeBackSequence((current) => current + 1)
   }
   swipeForwardActionRef.current = navigateHistoryForward
@@ -1855,14 +1845,6 @@ export default function App() {
           active="home"
           onNavigate={(page) => {
             resetMapExploration()
-            if (page === 'relationships') {
-              const nextSettings = {
-                ...relationshipSettings,
-                selectedId: screen.facility.id,
-              }
-              setRelationshipSettings(nextSettings)
-              void saveRelationshipGraphSettings(nextSettings)
-            }
             if (page === 'home') openHomeFresh()
             else navigateForward({ page })
           }}
@@ -1904,21 +1886,12 @@ export default function App() {
     )
   }
 
-  if (screen.page === 'relationships') {
+  if (screen.page === 'arena') {
     return (
       <>
-        <RelationshipGraph
-          facilities={facilities}
-          settings={relationshipSettings}
-          onSettingsChange={(settings) => {
-            setRelationshipSettings(settings)
-              void saveRelationshipGraphSettings(settings).catch(() => setBackupMessage('関係図の設定を保存できませんでした。もう一度お試しください。'))
-          }}
-          onBack={handleRelationshipsBack}
-          onOpenFacility={(facility) => openFacility(facility, 'relationships')}
-        />
+        <ArenaPage onBack={handleRelationshipsBack} onOpenFacility={(facility) => openFacility(facility, 'arena')} />
         <PrimaryBottomNavigation
-          active="relationships"
+          active="arena"
           onNavigate={(page) => {
             if (page === 'map') resetMapExploration()
             if (page === 'home') openHomeFresh()
@@ -2342,7 +2315,7 @@ export default function App() {
   )
 }
 
-type PrimaryNavigationPage = 'home' | 'map' | 'relationships'
+type PrimaryNavigationPage = 'home' | 'map' | 'arena'
 
 function PrimaryBottomNavigation({
   active,
@@ -2354,7 +2327,7 @@ function PrimaryBottomNavigation({
   const items: Array<{ page: PrimaryNavigationPage; label: string }> = [
     { page: 'home', label: '一覧' },
     { page: 'map', label: 'マップ' },
-    { page: 'relationships', label: '探索' },
+    { page: 'arena', label: 'ARENA' },
   ]
 
   return (
@@ -2386,7 +2359,7 @@ function PrimaryNavigationIcon({ page }: { page: PrimaryNavigationPage }) {
         <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v13.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 20.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0l-4.212 2.106z" />
         <path d="M15 5.5v15" /><path d="M9 3.5v15" />
       </>}
-      {page === 'relationships' && <>
+      {page === 'arena' && <>
         <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
         <circle cx="12" cy="12" r="10" />
       </>}

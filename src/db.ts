@@ -11,12 +11,15 @@ import {
 } from './types'
 import { normalizeAreaName } from './areas'
 import { CATEGORY_DEFINITIONS, normalizeCategory } from './categories'
+import { createInitialArenaProgress, drawPack, resolvePackResults } from './arenaLogic'
+import type { ArenaCardRef, ArenaDifficulty, ArenaProgress, ArenaRarity } from './arenaTypes'
 
 const DB_NAME = 'tdr-archive'
 let activeDatabaseName = DB_NAME
 const testDatabaseConnections = new Set<IDBDatabase>()
 const STORE_NAME = 'facilities'
 const SETTINGS_STORE_NAME = 'settings'
+const ARENA_SETTINGS_ID = 'bgsArena'
 const DB_VERSION = 4
 
 const openDatabase = (): Promise<IDBDatabase> =>
@@ -47,6 +50,35 @@ export const __setDatabaseNameForTests = (name: string): void => {
 export const __closeTestDatabaseConnections = (): void => {
   testDatabaseConnections.forEach((database) => database.close())
   testDatabaseConnections.clear()
+}
+
+const normalizeArenaCard = (value: unknown): ArenaCardRef | null => {
+  if (!value || typeof value !== 'object') return null
+  const card = value as Record<string, unknown>
+  const rarities: ArenaRarity[] = ['COMMON', 'RARE', 'SUPER_RARE', 'LEGENDARY']
+  return typeof card.facilityId === 'string' && rarities.includes(card.rarity as ArenaRarity)
+    ? { facilityId: card.facilityId, rarity: card.rarity as ArenaRarity }
+    : null
+}
+
+const normalizeArenaProgress = (value: unknown): ArenaProgress | null => {
+  if (!value || typeof value !== 'object') return null
+  const raw = value as Record<string, unknown>
+  if (raw.initialized !== true || typeof raw.points !== 'number' || !Number.isFinite(raw.points)
+    || typeof raw.packCount !== 'number' || !Number.isInteger(raw.packCount) || raw.packCount < 0) return null
+  const cards = (key: string): ArenaCardRef[] | null => {
+    if (!Array.isArray(raw[key])) return null
+    const result = raw[key].map(normalizeArenaCard)
+    return result.every((card): card is ArenaCardRef => card !== null) ? result : null
+  }
+  const ownedCards = cards('ownedCards')
+  const deck = cards('deck')
+  const initialDeck = cards('initialDeck')
+  const difficulties: ArenaDifficulty[] = ['EASY', 'NORMAL', 'HARD']
+  if (!ownedCards || !deck || !initialDeck || !Array.isArray(raw.unlockedDifficulties)) return null
+  const unlockedDifficulties = raw.unlockedDifficulties.filter((value): value is ArenaDifficulty => difficulties.includes(value as ArenaDifficulty))
+  const rewardedMatchIds = Array.isArray(raw.rewardedMatchIds) ? raw.rewardedMatchIds.filter((id): id is string => typeof id === 'string') : []
+  return { initialized: true, points: raw.points, packCount: raw.packCount, ownedCards, deck, initialDeck, unlockedDifficulties, rewardedMatchIds }
 }
 
 const normalizeTextEntries = (value: unknown): TextEntry[] => {
@@ -510,5 +542,152 @@ export const saveRandomDiscoveryHistory = async (facilityIds: string[]): Promise
     transaction.objectStore(SETTINGS_STORE_NAME).put({ id: 'randomDiscovery', value })
     transaction.oncomplete = () => resolve()
     transaction.onerror = () => reject(transaction.error)
+  })
+}
+
+export const getArenaProgress = async (): Promise<ArenaProgress | null> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const request = db.transaction(SETTINGS_STORE_NAME, 'readonly').objectStore(SETTINGS_STORE_NAME).get(ARENA_SETTINGS_ID)
+    request.onsuccess = () => resolve(normalizeArenaProgress(request.result?.value))
+    request.onerror = () => reject(request.error)
+  })
+}
+
+export const saveArenaProgress = async (progress: ArenaProgress): Promise<void> => {
+  const normalized = normalizeArenaProgress(progress)
+  if (!normalized) throw new Error('BGS ARENAの保存データが不正です。')
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(SETTINGS_STORE_NAME, 'readwrite')
+    transaction.objectStore(SETTINGS_STORE_NAME).put({ id: ARENA_SETTINGS_ID, value: normalized })
+    transaction.oncomplete = () => resolve()
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(transaction.error ?? new Error('BGS ARENAの保存を中断しました。'))
+  })
+}
+
+export const initializeArenaProgress = async (
+  random: () => number = Math.random,
+): Promise<ArenaProgress> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction([STORE_NAME, SETTINGS_STORE_NAME], 'readwrite')
+    const settingsStore = transaction.objectStore(SETTINGS_STORE_NAME)
+    const facilitiesStore = transaction.objectStore(STORE_NAME)
+    let result: ArenaProgress | null = null
+    const existingRequest = settingsStore.get(ARENA_SETTINGS_ID)
+    existingRequest.onsuccess = () => {
+      const existing = normalizeArenaProgress(existingRequest.result?.value)
+      if (existing) {
+        result = existing
+        return
+      }
+      const facilitiesRequest = facilitiesStore.getAll()
+      facilitiesRequest.onsuccess = () => {
+        const progress = createInitialArenaProgress(
+          (facilitiesRequest.result as (Facility | LegacyFacility)[]).map(migrateFacility),
+          random,
+        )
+        result = progress
+        settingsStore.put({ id: ARENA_SETTINGS_ID, value: progress })
+      }
+      facilitiesRequest.onerror = () => {
+        try { transaction.abort() } catch { /* transaction already inactive */ }
+      }
+    }
+    existingRequest.onerror = () => {
+      try { transaction.abort() } catch { /* transaction already inactive */ }
+    }
+    transaction.oncomplete = () => {
+      if (result) resolve(result)
+      else reject(new Error('BGS ARENAの初期化に失敗しました。'))
+    }
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(transaction.error ?? new Error('BGS ARENAの初期化を中断しました。'))
+  })
+}
+
+export const purchaseArenaPack = async (): Promise<ArenaProgress> => {
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(SETTINGS_STORE_NAME, 'readwrite')
+    const store = transaction.objectStore(SETTINGS_STORE_NAME)
+    let result: ArenaProgress | null = null
+    const request = store.get(ARENA_SETTINGS_ID)
+    request.onsuccess = () => {
+      const progress = normalizeArenaProgress(request.result?.value)
+      if (!progress) return void transaction.abort()
+      if (progress.points < 30) return void transaction.abort()
+      result = { ...progress, points: progress.points - 30, packCount: progress.packCount + 1 }
+      store.put({ id: ARENA_SETTINGS_ID, value: result })
+    }
+    request.onerror = () => { try { transaction.abort() } catch { /* noop */ } }
+    transaction.oncomplete = () => result ? resolve(result) : reject(new Error('ポイントが不足しています。'))
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(new Error('パックを購入できませんでした。'))
+  })
+}
+
+export const openArenaPack = async (random: () => number = Math.random) => {
+  const db = await openDatabase()
+  return new Promise<{ progress: ArenaProgress; results: ReturnType<typeof resolvePackResults> }>((resolve, reject) => {
+    const transaction = db.transaction([STORE_NAME, SETTINGS_STORE_NAME], 'readwrite')
+    const settingsStore = transaction.objectStore(SETTINGS_STORE_NAME)
+    const facilitiesStore = transaction.objectStore(STORE_NAME)
+    let result: { progress: ArenaProgress; results: ReturnType<typeof resolvePackResults> } | null = null
+    const settingRequest = settingsStore.get(ARENA_SETTINGS_ID)
+    settingRequest.onsuccess = () => {
+      const progress = normalizeArenaProgress(settingRequest.result?.value)
+      if (!progress || progress.packCount < 1) return void transaction.abort()
+      const facilitiesRequest = facilitiesStore.getAll()
+      facilitiesRequest.onsuccess = () => {
+        const facilities = (facilitiesRequest.result as (Facility | LegacyFacility)[]).map(migrateFacility)
+        const pack = drawPack(facilities, random)
+        const results = resolvePackResults(pack, progress.ownedCards)
+        result = {
+          results,
+          progress: { ...progress, packCount: progress.packCount - 1, points: progress.points + results.pointsEarned, ownedCards: results.ownedCards },
+        }
+        settingsStore.put({ id: ARENA_SETTINGS_ID, value: result.progress })
+      }
+      facilitiesRequest.onerror = () => { try { transaction.abort() } catch { /* noop */ } }
+    }
+    settingRequest.onerror = () => { try { transaction.abort() } catch { /* noop */ } }
+    transaction.oncomplete = () => result ? resolve(result) : reject(new Error('パックを開封できませんでした。'))
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(new Error('パックを開封できませんでした。'))
+  })
+}
+
+export const settleArenaMatchReward = async (
+  matchId: string,
+  difficulty: ArenaDifficulty,
+  outcome: 'win' | 'draw' | 'loss',
+): Promise<{ progress: ArenaProgress; awarded: boolean; points: number; unlockedDifficulty: ArenaDifficulty | null }> => {
+  const rewards = { EASY: { win: 10, draw: 7, loss: 5 }, NORMAL: { win: 15, draw: 10, loss: 5 }, HARD: { win: 20, draw: 15, loss: 5 } } as const
+  const nextDifficulty: ArenaDifficulty | null = difficulty === 'EASY' && outcome === 'win' ? 'NORMAL' : difficulty === 'NORMAL' && outcome === 'win' ? 'HARD' : null
+  const db = await openDatabase()
+  return new Promise((resolve, reject) => {
+    const transaction = db.transaction(SETTINGS_STORE_NAME, 'readwrite')
+    const store = transaction.objectStore(SETTINGS_STORE_NAME)
+    let result: { progress: ArenaProgress; awarded: boolean; points: number; unlockedDifficulty: ArenaDifficulty | null } | null = null
+    const request = store.get(ARENA_SETTINGS_ID)
+    request.onsuccess = () => {
+      const progress = normalizeArenaProgress(request.result?.value)
+      if (!progress || !matchId) return void transaction.abort()
+      if (progress.rewardedMatchIds.includes(matchId)) {
+        result = { progress, awarded: false, points: 0, unlockedDifficulty: null }
+      } else {
+        const unlockedDifficulties = nextDifficulty && !progress.unlockedDifficulties.includes(nextDifficulty) ? [...progress.unlockedDifficulties, nextDifficulty] : progress.unlockedDifficulties
+        const next = { ...progress, points: progress.points + rewards[difficulty][outcome], unlockedDifficulties, rewardedMatchIds: [...progress.rewardedMatchIds, matchId] }
+        result = { progress: next, awarded: true, points: rewards[difficulty][outcome], unlockedDifficulty: nextDifficulty && !progress.unlockedDifficulties.includes(nextDifficulty) ? nextDifficulty : null }
+        store.put({ id: ARENA_SETTINGS_ID, value: next })
+      }
+    }
+    request.onerror = () => { try { transaction.abort() } catch { /* noop */ } }
+    transaction.oncomplete = () => result ? resolve(result) : reject(new Error('報酬処理に失敗しました。'))
+    transaction.onerror = () => reject(transaction.error)
+    transaction.onabort = () => reject(new Error('報酬処理に失敗しました。'))
   })
 }
